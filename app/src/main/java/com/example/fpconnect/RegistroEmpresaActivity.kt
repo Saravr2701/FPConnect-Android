@@ -1,20 +1,38 @@
 package com.example.fpconnect
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class RegistroEmpresaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_registro_empresa)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        val spSector = findViewById<Spinner>(R.id.spSectorEmpresa)
+        val sectores = arrayOf(
+            "Selecciona un sector profesional",
+            "Informática y Comunicaciones",
+            "Administración y Gestión",
+            "Comercio y Marketing",
+            "Sanidad",
+            "Servicios Socioculturales y a la Comunidad",
+            "Edificación y Obra Civil",
+            "Electricidad y Electrónica",
+            "Hostelería y Turismo",
+            "Transporte y Mantenimiento de Vehículos",
+            "Imagen y Sonido",
+            "Actividades Físicas y Deportivas",
+            "Otro"
+        )
+        val adaptador = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            sectores
+        )
+        adaptador.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+        spSector.adapter = adaptador
     }
 }
