@@ -1,4 +1,3 @@
-
 package com.example.fpconnect
 
 import android.app.AlertDialog
@@ -33,22 +32,38 @@ class BienvenidaActivity : AppCompatActivity() {
             .setItems(opciones) { _, opcion ->
                 if (tipo == "Estudiante") {
                     if (opcion == 0) {
-                        // Abrir login del estudiante
+                        // open login estudiant
                         val intent = Intent(
                             this,
                             LoginEstudianteActivity::class.java
                         )
                         startActivity(intent)
                     } else {
-                        // Abrir registro del estudiante
+                        // open regist estudiant
                         val intent = Intent(
                             this,
                             RegistroEstudianteActivity::class.java
                         )
                         startActivity(intent)
                     }
+                } else if (tipo == "Empresa") {
+                    if (opcion == 0) {
+                        // Abrir login de empresa
+                        val intent = Intent(
+                            this,
+                            LoginEmpresaActivity::class.java
+                        )
+                        startActivity(intent)
+                    } else {
+                        // Abrir registro de empresa
+                        val intent = Intent(
+                            this,
+                            RegistroEmpresaActivity::class.java
+                        )
+                        startActivity(intent)
+                    }
                 } else {
-                    // cambiar cuNDO ESTEN
+                    // Cambiar cuando estén las pantallas del centro
                     Toast.makeText(
                         this,
                         "Pantalla de $tipo pendiente",
