@@ -1,10 +1,13 @@
+
 package com.example.fpconnect
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+
 class BienvenidaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,22 +25,33 @@ class BienvenidaActivity : AppCompatActivity() {
             mostrarOpciones("Centro educativo")
         }
     }
-    //el alert dialog ese
+    // El AlertDialog
     private fun mostrarOpciones(tipo: String) {
         val opciones = arrayOf("Iniciar sesión", "Registrarse")
         AlertDialog.Builder(this)
             .setTitle("Acceder como $tipo")
             .setItems(opciones) { _, opcion ->
-                if (opcion == 0) {
-                    Toast.makeText(
-                        this,
-                        "Iniciar sesión: $tipo",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                if (tipo == "Estudiante") {
+                    if (opcion == 0) {
+                        // Abrir login del estudiante
+                        val intent = Intent(
+                            this,
+                            LoginEstudianteActivity::class.java
+                        )
+                        startActivity(intent)
+                    } else {
+                        // Abrir registro del estudiante
+                        val intent = Intent(
+                            this,
+                            RegistroEstudianteActivity::class.java
+                        )
+                        startActivity(intent)
+                    }
                 } else {
+                    // cambiar cuNDO ESTEN
                     Toast.makeText(
                         this,
-                        "Registrarse: $tipo",
+                        "Pantalla de $tipo pendiente",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
