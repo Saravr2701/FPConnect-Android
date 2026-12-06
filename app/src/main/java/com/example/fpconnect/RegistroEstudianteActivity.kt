@@ -9,6 +9,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 
 class RegistroEstudianteActivity : AppCompatActivity() {
@@ -53,6 +54,7 @@ class RegistroEstudianteActivity : AppCompatActivity() {
         val etConfirmar = findViewById<EditText>(R.id.etConfirmarContrasena)
         val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosEstudiante)
         val btnRegistro = findViewById<Button>(R.id.btnRegistroEstudiante)
+        val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLogin)
 
         btnRegistro.setOnClickListener {
             val nombre = etNombre.text.toString().trim()
@@ -81,7 +83,15 @@ class RegistroEstudianteActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
             }
-
+        }
+        // back inicio sesioon
+        txtVolverLogin.setOnClickListener {
+            val intent = Intent(
+                this,
+                LoginEstudianteActivity::class.java
+            )
+            startActivity(intent)
+            finish()
         }
     }
 }
