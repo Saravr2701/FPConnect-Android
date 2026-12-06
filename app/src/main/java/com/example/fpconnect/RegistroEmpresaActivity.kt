@@ -1,5 +1,6 @@
 package com.example.fpconnect
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
 import android.widget.ArrayAdapter
@@ -7,6 +8,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -39,6 +41,8 @@ class RegistroEmpresaActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_dropdown_item
         )
         spSector.adapter = adaptador
+
+
         val etNombre = findViewById<EditText>(R.id.etNombreEmpresa)
         val etCif = findViewById<EditText>(R.id.etCifEmpresa)
         val etCiudad = findViewById<EditText>(R.id.etCiudadEmpresa)
@@ -48,8 +52,9 @@ class RegistroEmpresaActivity : AppCompatActivity() {
         val etConfirmar = findViewById<EditText>(R.id.etConfirmarContrasenaEmpresa)
         val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosEmpresa)
         val btnRegistro = findViewById<Button>(R.id.btnRegistroEmpresa)
-
+        val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLoginEmpresa)
         btnRegistro.setOnClickListener {
+
             val nombre = etNombre.text.toString().trim()
             val cif = etCif.text.toString().trim()
             val ciudad = etCiudad.text.toString().trim()
@@ -57,7 +62,6 @@ class RegistroEmpresaActivity : AppCompatActivity() {
             val correo = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
             val confirmar = etConfirmar.text.toString()
-
             if (nombre.isEmpty() || cif.isEmpty() || ciudad.isEmpty() || direccion.isEmpty() || correo.isEmpty() || contrasena.isEmpty() || confirmar.isEmpty()) {
                 Toast.makeText(
                     this,
@@ -87,6 +91,15 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
             }
+        }
+        // back al incio empresa
+        txtVolverLogin.setOnClickListener {
+            val intent = Intent(
+                this,
+                LoginEmpresaActivity::class.java
+            )
+            startActivity(intent)
+            finish()
         }
     }
 }
