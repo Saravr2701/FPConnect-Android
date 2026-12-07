@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.estudiante
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +7,7 @@ import android.widget.GridLayout
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fpconnect.R
 
 class estudiante_perfil : AppCompatActivity() {
 

@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.estudiante
 
 import android.content.Intent
 import android.graphics.Color
@@ -13,6 +13,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.fpconnect.R
 import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL

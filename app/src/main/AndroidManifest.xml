@@ -16,7 +16,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FPConnect">
         <activity
-            android:name=".estudiante_inicio"
+            android:name=".estudiante.estudiante_inicio"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -26,11 +26,11 @@
         </activity>
 
         <activity
-            android:name=".estudiante_solicitudes"
+            android:name=".estudiante.estudiante_solicitudes"
             android:exported="false" />
 
         <activity
-            android:name=".estudiante_perfil"
+            android:name=".estudiante.estudiante_perfil"
             android:exported="false" />
     </application>
 </manifest>
