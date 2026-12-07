@@ -8,6 +8,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import android.content.Intent // NUEVO
 import androidx.appcompat.app.AppCompatActivity
 class RegistroCentroActivity : AppCompatActivity() {
     private val ciclos = arrayOf(
@@ -37,6 +38,8 @@ class RegistroCentroActivity : AppCompatActivity() {
         val etConfirmar = findViewById<EditText>(R.id.etConfirmarContrasenaCentro)
         val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosCentro)
         val btnRegistro = findViewById<Button>(R.id.btnRegistroCentro)
+        // pa volver al login
+        val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLoginCentro)
         btnCiclos.setOnClickListener {
             val marcados = BooleanArray(ciclos.size) {
                 seleccionados.contains(ciclos[it])
@@ -102,6 +105,14 @@ class RegistroCentroActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
             }
+        }
+        txtVolverLogin.setOnClickListener {
+            val intent = Intent(
+                this,
+                LoginCentroActivity::class.java
+            )
+            startActivity(intent)
+            finish()
         }
     }
 }
