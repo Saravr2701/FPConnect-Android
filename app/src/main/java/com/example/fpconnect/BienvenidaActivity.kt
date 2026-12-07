@@ -4,9 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-
 class BienvenidaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +22,6 @@ class BienvenidaActivity : AppCompatActivity() {
             mostrarOpciones("Centro educativo")
         }
     }
-    // El AlertDialog
     private fun mostrarOpciones(tipo: String) {
         val opciones = arrayOf("Iniciar sesión", "Registrarse")
         AlertDialog.Builder(this)
@@ -32,14 +29,14 @@ class BienvenidaActivity : AppCompatActivity() {
             .setItems(opciones) { _, opcion ->
                 if (tipo == "Estudiante") {
                     if (opcion == 0) {
-                        // open login estudiant
+                        // Abrir login del estudiante
                         val intent = Intent(
                             this,
                             LoginEstudianteActivity::class.java
                         )
                         startActivity(intent)
                     } else {
-                        // open regist estudiant
+                        // Abrir registro del estudiante
                         val intent = Intent(
                             this,
                             RegistroEstudianteActivity::class.java
@@ -62,13 +59,22 @@ class BienvenidaActivity : AppCompatActivity() {
                         )
                         startActivity(intent)
                     }
-                } else {
-                    // Cambiar cuando estén las pantallas del centro
-                    Toast.makeText(
-                        this,
-                        "Pantalla de $tipo pendiente",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                } else if (tipo == "Centro educativo") {
+                    if (opcion == 0) {
+                        // Abrir login del centro
+                        val intent = Intent(
+                            this,
+                            LoginCentroActivity::class.java
+                        )
+                        startActivity(intent)
+                    } else {
+                        // Abrir registro del centro
+                        val intent = Intent(
+                            this,
+                            RegistroCentroActivity::class.java
+                        )
+                        startActivity(intent)
+                    }
                 }
             }
             .setNegativeButton("Cancelar", null)
