@@ -106,6 +106,6 @@
             android:id="@+id/habilidades"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="6" />
+            android:columnCount="4" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

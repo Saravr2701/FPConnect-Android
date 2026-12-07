@@ -37,10 +37,12 @@ class estudiante_solicitudes : AppCompatActivity() {
         }
 
         val contenedor = findViewById<LinearLayout>(R.id.contenedorSolicitudes)
+        // ID temporal para probar la conexión
+        val idUsuario = 2L
 
         Thread {
             try {
-                val url = URL("http://127.0.0.1:8081/api/solicitudes")
+                val url = URL("http://127.0.0.1:8081/api/estudiantes/$idUsuario/solicitudes")
                 val conexion = url.openConnection() as HttpURLConnection
 
                 conexion.connectTimeout = 15000
