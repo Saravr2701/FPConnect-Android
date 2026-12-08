@@ -28,3 +28,69 @@ CREATE TABLE candidatura (
     estado VARCHAR(20) NOT NULL DEFAULT 'Pendiente'
         CHECK (estado IN ('Pendiente', 'Aceptada', 'Rechazada', 'Finalizada'))
 );
+
+
+//DATOS
+
+-- EMPRESAS
+
+INSERT INTO empresa (nombre, ubicacion, correo) VALUES
+('NTT DATA', 'Sevilla', 'contacto@nttdata.com'),
+('Indra', 'Sevilla', 'contacto@indra.com'),
+('Ayesa', 'Sevilla', 'contacto@ayesa.com'),
+('Accenture', 'Madrid', 'contacto@accenture.com'),
+('Deloitte', 'Málaga', 'contacto@deloitte.com');
+
+
+-- OFERTAS
+
+INSERT INTO oferta
+(id_empresa, titulo, ciclo, ubicacion, plazas, descripcion, requisitos, estado)
+VALUES
+(1, 'Desarrollo de aplicaciones', 'DAM', 'Sevilla', 2,
+'Desarrollo de aplicaciones móviles', 'Java y Kotlin', 'Activa'),
+
+(1, 'Administración de sistemas', 'ASIR', 'Dos Hermanas', 3,
+'Mantenimiento de sistemas informáticos', 'Linux y redes', 'Pendiente'),
+
+(1, 'Marketing digital', 'Marketing', 'Sevilla', 1,
+'Gestión de campañas digitales', 'Redes sociales', 'Finalizada'),
+
+(1, 'Desarrollo web', 'DAW', 'Sevilla', 4,
+'Desarrollo de aplicaciones web', 'HTML, CSS y JavaScript', 'Activa'),
+
+(2, 'Programación Java', 'DAM', 'Sevilla', 2,
+'Desarrollo de software', 'Java', 'Activa'),
+
+(3, 'Soporte informático', 'SMR', 'Sevilla', 3,
+'Mantenimiento de equipos', 'Hardware y software', 'Activa'),
+
+(4, 'Desarrollo frontend', 'DAW', 'Madrid', 2,
+'Desarrollo de interfaces web', 'Angular', 'Pendiente'),
+
+(5, 'Administración de redes', 'ASIR', 'Málaga', 2,
+'Gestión de infraestructura informática', 'Redes', 'Activa');
+
+
+-- CANDIDATURAS
+
+
+INSERT INTO candidatura (id_oferta, alumno, ciclo, estado)
+SELECT o.id_oferta, c.alumno, c.ciclo, c.estado
+FROM (VALUES
+    ('Desarrollo de aplicaciones', 'María García', 'DAM', 'Pendiente'),
+    ('Desarrollo de aplicaciones', 'Lucía Fernández', 'DAM', 'Aceptada'),
+    ('Desarrollo de aplicaciones', 'Carmen López', 'DAM', 'Rechazada'),
+    ('Administración de sistemas', 'Alejandro Ruiz', 'ASIR', 'Pendiente'),
+    ('Administración de sistemas', 'David Romero', 'ASIR', 'Pendiente'),
+    ('Marketing digital', 'Pablo Martín', 'Marketing', 'Finalizada'),
+    ('Marketing digital', 'Paula Sánchez', 'Marketing', 'Finalizada'),
+    ('Marketing digital', 'Daniel Torres', 'Marketing', 'Finalizada'),
+    ('Desarrollo web', 'Álvaro Pérez', 'DAW', 'Pendiente'),
+    ('Desarrollo web', 'Elena Jiménez', 'DAW', 'Aceptada'),
+    ('Programación Java', 'Laura Gómez', 'DAM', 'Pendiente'),
+    ('Soporte informático', 'Carlos Díaz', 'SMR', 'Aceptada'),
+    ('Desarrollo frontend', 'Ana Moreno', 'DAW', 'Pendiente'),
+    ('Administración de redes', 'Javier Muñoz', 'ASIR', 'Pendiente')
+) AS c(titulo, alumno, ciclo, estado)
+JOIN oferta o ON o.titulo = c.titulo;

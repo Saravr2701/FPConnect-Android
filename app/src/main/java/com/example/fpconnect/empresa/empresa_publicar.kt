@@ -1,3 +1,4 @@
+
 package com.example.fpconnect.empresa
 
 import android.content.Intent
@@ -8,16 +9,26 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.fpconnect.R
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 
 class EmpresaPublicar : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.empresa_publicar)
+
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.raizEmpresa)
         ) { v, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
+            val barras = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+            v.setPadding(
+                barras.left, barras.top,
+                barras.right, barras.bottom
+            )
             insets
         }
 
@@ -28,24 +39,31 @@ class EmpresaPublicar : AppCompatActivity() {
         val descripcion = findViewById<EditText>(R.id.descripcionOferta)
         val requisitos = findViewById<EditText>(R.id.requisitosOferta)
         val boton = findViewById<Button>(R.id.btnPublicarOferta)
+
         val id = intent.getIntExtra("idOferta", -1)
         val oferta = EmpresaInicio.ofertas.find { it.id == id }
 
         // Si estamos editando una oferta
         if (oferta != null) {
-            findViewById<TextView>(R.id.tituloFormulario).text = "Editar oferta"
+
+            findViewById<TextView>(R.id.tituloFormulario)
+                .text = "Editar oferta"
+
             titulo.setText(oferta.titulo)
             ciclo.setText(oferta.ciclo)
             ubicacion.setText(oferta.ubicacion)
             plazas.setText(oferta.plazas.toString())
             descripcion.setText(oferta.descripcion)
             requisitos.setText(oferta.requisitos)
+
             boton.text = "Guardar cambios"
         }
 
         // Guardar oferta
         boton.setOnClickListener {
+
             val numero = plazas.text.toString().toIntOrNull()
+
             if (titulo.text.isBlank() ||
                 ciclo.text.isBlank() ||
                 ubicacion.text.isBlank() ||
@@ -58,48 +76,31 @@ class EmpresaPublicar : AppCompatActivity() {
                     "Completa correctamente todos los campos",
                     Toast.LENGTH_SHORT
                 ).show()
+
             } else {
-                if (oferta == null) {
-                    val nuevoId =
-                        (EmpresaInicio.ofertas.maxOfOrNull { it.id } ?: 0) + 1
-                    EmpresaInicio.ofertas.add(
-                        EmpresaInicio.Companion.Oferta(
-                            nuevoId,
-                            titulo.text.toString(),
-                            ciclo.text.toString(),
-                            ubicacion.text.toString(),
-                            numero,
-                            descripcion.text.toString(),
-                            requisitos.text.toString(),
-                            "Activa"
-                        )
-                    )
 
-                } else {
-                    oferta.titulo = titulo.text.toString()
-                    oferta.ciclo = ciclo.text.toString()
-                    oferta.ubicacion = ubicacion.text.toString()
-                    oferta.plazas = numero
-                    oferta.descripcion = descripcion.text.toString()
-                    oferta.requisitos = requisitos.text.toString()
-                }
+                val datos = JSONObject()
 
-                Toast.makeText(
-                    this,
-                    "Oferta guardada correctamente",
-                    Toast.LENGTH_SHORT
-                ).show()
-                volverInicio()
+                datos.put("titulo", titulo.text.toString())
+                datos.put("ciclo", ciclo.text.toString())
+                datos.put("ubicacion", ubicacion.text.toString())
+                datos.put("plazas", numero)
+                datos.put("descripcion", descripcion.text.toString())
+                datos.put("requisitos", requisitos.text.toString())
+
+                guardarOferta(id, datos, boton)
             }
         }
 
         // Barra inferior
         findViewById<ImageView>(R.id.imgEmpresaPublicar)
             .setColorFilter(getColor(R.color.fondo_botones))
+
         findViewById<View>(R.id.navEmpresaInicio)
             .setOnClickListener {
                 volverInicio()
             }
+
         findViewById<View>(R.id.navEmpresaCandidaturas)
             .setOnClickListener {
                 startActivity(
@@ -107,6 +108,92 @@ class EmpresaPublicar : AppCompatActivity() {
                 )
                 finish()
             }
+    }
+
+    // Guardar en PostgreSQL mediante la API
+    private fun guardarOferta(
+        id: Int,
+        datos: JSONObject,
+        boton: Button
+    ) {
+
+        boton.isEnabled = false
+
+        Thread {
+            try {
+
+                val direccion =
+                    "http://127.0.0.1:8081/api/empresas/1/ofertas"
+
+                val url = if (id == -1) {
+                    URL(direccion)
+                } else {
+                    URL("$direccion/$id")
+                }
+
+                val conexion =
+                    url.openConnection() as HttpURLConnection
+
+                try {
+
+                    conexion.requestMethod = if (id == -1) {
+                        "POST"
+                    } else {
+                        "PUT"
+                    }
+
+                    conexion.connectTimeout = 5000
+                    conexion.readTimeout = 5000
+
+                    conexion.setRequestProperty(
+                        "Content-Type",
+                        "application/json; charset=UTF-8"
+                    )
+
+                    conexion.doOutput = true
+
+                    conexion.outputStream.use {
+                        it.write(datos.toString().toByteArray(Charsets.UTF_8))
+                    }
+
+                    val codigo = conexion.responseCode
+
+                    if (codigo in 200..299) {
+
+                        runOnUiThread {
+
+                            Toast.makeText(
+                                this,
+                                "Oferta guardada correctamente",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            volverInicio()
+                        }
+
+                    } else {
+                        throw Exception("Error HTTP: $codigo")
+                    }
+
+                } finally {
+                    conexion.disconnect()
+                }
+
+            } catch (e: Exception) {
+
+                runOnUiThread {
+
+                    boton.isEnabled = true
+
+                    Toast.makeText(
+                        this,
+                        "Error al guardar: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+        }.start()
     }
 
     private fun volverInicio() {

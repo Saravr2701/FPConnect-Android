@@ -1,6 +1,6 @@
 package com.example.fpconnect.empresa
 
-data class Oferta(
+data class empresa_oferta(
     val id: Int,
     var titulo: String,
     var ciclo: String,
