@@ -8,6 +8,8 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
+import android.widget.ImageButton
 
 class AlumnosCentroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
