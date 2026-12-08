@@ -9,6 +9,8 @@ import android.widget.TextView
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import com.example.fpconnect.SesionUsuario
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.R
 
@@ -34,7 +36,17 @@ class estudiante_perfil : AppCompatActivity() {
 
         tituloHab.visibility = View.GONE
         contenedor.visibility = View.GONE
-        cargarPerfil(2L)
+
+        val idUsuario = SesionUsuario.obtenerId(this)
+        val token = SesionUsuario.obtenerToken(this)
+
+        if (idUsuario == -1L || token.isNullOrBlank()) {
+            Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
+        cargarPerfil(idUsuario)
 
         btnInicio.setOnClickListener {
             val intent = Intent(this, estudiante_inicio::class.java)
