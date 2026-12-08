@@ -112,17 +112,21 @@ class LoginCentroActivity : AppCompatActivity() {
                         }
                     }
 
+
                 } catch (e: Exception) {
+
+                    android.util.Log.e("LOGIN_CENTRO", "Error al conectar con la API", e)
+
                     runOnUiThread {
                         btnLogin.isEnabled = true
+
                         Toast.makeText(
                             this,
-                            "Error de conexión con el servidor",
+                            "Error: ${e.localizedMessage}",
                             Toast.LENGTH_LONG
                         ).show()
                     }
-                } finally {
-                    conexion?.disconnect()
+
                 }
             }
         }
