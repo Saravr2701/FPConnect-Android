@@ -34,7 +34,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="María García"
+                    android:text="Jesús Navas"
                     android:textSize="19sp"
                     android:textStyle="bold"
                     android:textColor="#145B7A"
@@ -81,7 +81,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Carlos Ruiz"
+                    android:text="Choquito JR"
                     android:textSize="19sp"
                     android:textStyle="bold"
                     android:textColor="#145B7A"

@@ -1,20 +1,34 @@
 package com.example.fpconnect
 
+import android.app.AlertDialog
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class SolicitudesCentroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_solicitudes_centro)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        val btnSolicitud1 =findViewById<Button>(R.id.btnSolicitud1Centro)
+        val btnSolicitud2= findViewById<Button>(R.id.btnSolicitud2Centro)
+
+        btnSolicitud1.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Solicitud de Jesús Navas")
+                .setMessage(
+                    "Ciclo: DAM - 2º curso\n" + "Empresa: Accenture\n" + "Estado: En revisión"
+                )
+                .setPositiveButton("Cerrar", null)
+                .show()
+        }
+        btnSolicitud2.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Solicitud de Choquito JR")
+                .setMessage(
+                    "Ciclo: DAW - 2º curso\n" + "Empresa: NTT DATA\n" + "Estado: Enviada"
+                )
+                .setPositiveButton("Cerrar", null)
+                .show()
         }
     }
 }
