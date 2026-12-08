@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF9FD">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Alumnos del centro"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#167BB5"
+                android:layout_marginBottom="20dp"/>
+            <EditText
+                android:id="@+id/etBuscarAlumnoCentro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Buscar alumno..."
+                android:inputType="textPersonName"
+                android:singleLine="true"
+                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawablePadding="10dp"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp"/>
+            <LinearLayout
+                android:id="@+id/tarjetaAlumnoJesus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_tarjeta_centro"
+                android:padding="18dp"
+                android:layout_marginBottom="15dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="15dp">
+
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
+                        android:background="@drawable/fondo_avatar_centro"
+                        android:text="M"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#145B7A"
+                        android:gravity="center"
+                        android:layout_marginEnd="15dp"/>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Jesús Navas"
+                            android:textSize="19sp"
+                            android:textStyle="bold"
+                            android:textColor="#145B7A"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="DAM - 2º curso"
+                            android:textSize="15sp"
+                            android:textColor="#1684B8"
+                            android:layout_marginTop="5dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Prácticas en revisión"
+                            android:textSize="13sp"
+                            android:textColor="#555555"
+                            android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnVerAlumno1"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Ver alumno"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:backgroundTint="#5AA1DC"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tarjetaAlumnoChoquito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_tarjeta_centro"
+                android:padding="18dp"
+                android:layout_marginBottom="15dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="15dp">
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
+                        android:background="@drawable/fondo_avatar_centro"
+                        android:text="C"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#145B7A"
+                        android:gravity="center"
+                        android:layout_marginEnd="15dp"/>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Choquito JR"
+                            android:textSize="19sp"
+                            android:textStyle="bold"
+                            android:textColor="#145B7A"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="DAW - 2º curso"
+                            android:textSize="15sp"
+                            android:textColor="#1684B8"
+                            android:layout_marginTop="5dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Buscando empresa"
+                            android:textSize="13sp"
+                            android:textColor="#555555"
+                            android:layout_marginTop="5dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnVerAlumno2"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Ver alumno"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:backgroundTint="#5AA1DC"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+    <include
+        layout="@layout/barra_inferior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
