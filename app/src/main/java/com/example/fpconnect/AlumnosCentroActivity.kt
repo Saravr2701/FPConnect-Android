@@ -19,8 +19,15 @@ class AlumnosCentroActivity : AppCompatActivity() {
         val tarjetaJesus = findViewById<View>(R.id.tarjetaAlumnoJesus)
         val tarjetaChoquito = findViewById<View>(R.id.tarjetaAlumnoChoquito)
 
+        val btnSolicitudes = findViewById<ImageButton>(R.id.btnSolicitudes)
         val btnAlumno1 = findViewById<Button>(R.id.btnVerAlumno1)
         val btnAlumno2 = findViewById<Button>(R.id.btnVerAlumno2)
+
+        btnSolicitudes.setOnClickListener {
+            val intent= Intent(this, SolicitudesCentroActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
         // search alumn
         etBuscar.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(
