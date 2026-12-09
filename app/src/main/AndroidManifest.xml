@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" >
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -10,54 +12,73 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FPConnect"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.FPConnect">
+
+        <!-- PANTALLA INICIAL -->
+        <activity
+            android:name=".BienvenidaActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".BienvenidaActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <!-- LOGIN Y REGISTRO -->
         <activity
             android:name=".LoginEstudianteActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".RegistroEstudianteActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".LoginEmpresaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".RegistroEmpresaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".LoginCentroActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".RegistroCentroActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
+        <!-- PANTALLAS DEL ESTUDIANTE -->
+        <activity
+            android:name=".estudiante.estudiante_inicio"
+            android:exported="false" />
+
+        <activity
+            android:name=".estudiante.estudiante_solicitudes"
+            android:exported="false" />
+
+        <activity
+            android:name=".estudiante.estudiante_perfil"
+            android:exported="false" />
+
+        <!-- PANTALLAS DEL CENTRO EDUCATIVO -->
         <activity
             android:name=".SolicitudesCentroActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
         <activity
             android:name=".AlumnosCentroActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
+
     </application>
 
 </manifest>

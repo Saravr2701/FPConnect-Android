@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fondo_botones">#579DE2</color>
+    <color name="fondo_azul_claro">#C3DEFF</color>
+    <color name="texto_azul_oscuro">#005590</color>
+    <color name="texto_azul_claro">#0085EF</color>
 </resources>

@@ -15,6 +15,28 @@
         android:gravity="center">
 
         <ImageButton
+            android:id="@+id/btnInicio"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/icono_inicio"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Inicio" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Inicio"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <ImageButton
             android:id="@+id/btnSolicitudes"
             android:layout_width="40dp"
             android:layout_height="40dp"
@@ -33,16 +55,16 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:gravity="center">
 
         <ImageButton
-            android:id="@+id/btnAlumnos"
+            android:id="@+id/btnPerfil"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:src="@drawable/icono_perfil"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Alumnos"
-            android:src="@drawable/icono_alumnos" />
+            android:contentDescription="Perfil" />
 
         <TextView
             android:layout_width="wrap_content"
