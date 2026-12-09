@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raizEmpresa"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+    <include layout="@layout/encabezado_empresa" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Candidaturas"
+                android:textColor="@color/black"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gestiona las solicitudes de los estudiantes"
+                android:textColor="@color/gris_texto"
+                android:layout_marginBottom="15dp" />
+
+            <TextView
+                android:id="@+id/filtroOferta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Todas las ofertas"
+                android:textColor="@color/black"
+                android:background="@drawable/fondo_azul_claro"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="15dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnTodas"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:layout_margin="3dp"
+                    android:text="Todas"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:padding="0dp"
+                    android:background="@drawable/fondo_boton_azul" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPendientes"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:layout_margin="3dp"
+                    android:text="Pendientes"
+                    android:textAllCaps="false"
+                    android:textColor="@color/fondo_botones"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:padding="0dp"
+                    android:background="@drawable/fondo_azul_claro" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnResueltas"
+                    android:layout_width="0dp"
+                    android:layout_height="45dp"
+                    android:layout_weight="1"
+                    android:layout_margin="3dp"
+                    android:text="Resueltas"
+                    android:textAllCaps="false"
+                    android:textColor="@color/fondo_botones"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:padding="0dp"
+                    android:background="@drawable/fondo_azul_claro" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/listaCandidaturasEmpresa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fondo_azul_claro" />
+    <include layout="@layout/barra_inferior_alumno" />
+</LinearLayout>

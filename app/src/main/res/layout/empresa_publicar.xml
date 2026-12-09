@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raizEmpresa"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <include layout="@layout/encabezado_empresa" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:id="@+id/tituloFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Publicar oferta"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Completa los datos de la oferta de prácticas"
+                android:textColor="@color/gris_texto"
+                android:layout_marginBottom="20dp" />
+
+            <EditText
+                android:id="@+id/tituloOferta"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Título de la oferta"
+                android:inputType="text"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <EditText
+                android:id="@+id/cicloFormativo"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Ciclo formativo"
+                android:inputType="text"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <EditText
+                android:id="@+id/ubicacionOferta"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Ubicación"
+                android:inputType="text"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <EditText
+                android:id="@+id/numeroPlazas"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Número de plazas"
+                android:inputType="number"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <EditText
+                android:id="@+id/descripcionOferta"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Descripción de la oferta"
+                android:inputType="textMultiLine"
+                android:gravity="top"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="15dp" />
+
+            <EditText
+                android:id="@+id/requisitosOferta"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Requisitos"
+                android:inputType="textMultiLine"
+                android:gravity="top"
+                android:background="@drawable/fondo_campos_formulario"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gris_texto"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPublicarOferta"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Publicar oferta"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@drawable/fondo_boton_azul"
+                android:backgroundTint="@color/fondo_botones" />
+        </LinearLayout>
+    </ScrollView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fondo_azul_claro" />
+    <include layout="@layout/barra_inferior_alumno" />
+</LinearLayout>

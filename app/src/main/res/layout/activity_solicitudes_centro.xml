@@ -121,7 +121,7 @@
     </ScrollView>
 
     <include
-        layout="@layout/barra_inferior"
+        layout="@layout/barra_inferior_alumno"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 

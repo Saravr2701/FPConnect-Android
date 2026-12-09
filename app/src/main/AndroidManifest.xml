@@ -79,6 +79,19 @@
             android:name=".AlumnosCentroActivity"
             android:exported="false" />
 
+        <!-- PANTALLAS DE EMPRESA -->
+        <activity
+            android:name=".empresa.EmpresaInicio"
+            android:exported="false" />
+
+        <activity
+            android:name=".empresa.EmpresaPublicar"
+            android:exported="false" />
+
+        <activity
+            android:name=".empresa.EmpresaCandidaturas"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -6,4 +6,9 @@
     <color name="fondo_azul_claro">#C3DEFF</color>
     <color name="texto_azul_oscuro">#005590</color>
     <color name="texto_azul_claro">#0085EF</color>
+    <color name="gris_texto">#64748B</color>
+    <color name="verde">#2E7D32</color>
+    <color name="naranja">#C98900</color>
+    <color name="rojo">#B91C1C</color>
+
 </resources>

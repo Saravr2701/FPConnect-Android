@@ -7,7 +7,7 @@
 
     <include
         android:id="@+id/barraNavegacion"
-        layout="@layout/barra_inferior"
+        layout="@layout/barra_inferior_alumno"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"

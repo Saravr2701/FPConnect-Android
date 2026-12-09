@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="15dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Área de empresa"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Portal de formación profesional"
+                android:textSize="12sp"
+                android:textColor="@color/gris_texto" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/logoFPConnect"
+            android:layout_width="120dp"
+            android:layout_height="75dp"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/logo_fpconnect"
+            android:scaleType="fitCenter"
+            android:contentDescription="Logo FPConnect" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:background="@drawable/fondo_azul_claro">
+
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/icono_empresa"
+            android:background="@drawable/fondo_boton_azul"
+            android:padding="12dp"
+            android:contentDescription="Empresa" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="15dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EMPRESA"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/gris_texto" />
+
+            <TextView
+                android:id="@+id/nombreEmpresa"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NTT DATA"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/ubicacionEmpresa"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sevilla, España"
+                android:textSize="13sp"
+                android:textColor="@color/gris_texto" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
