@@ -14,6 +14,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.ApiConfig
 import com.example.fpconnect.R
+import com.example.fpconnect.SesionUsuario
+import com.example.fpconnect.estudiante.estudiante_inicio
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -105,7 +107,7 @@ class registro_estudiante : AppCompatActivity() {
                     9 -> "PROYECTOS_EDIFICACION"
                     else -> "OTRO"
                 }
-                // data api
+
                 val datos = JSONObject().apply {
                     put("nombre", nombre)
                     put("apellidos", apellidos)
@@ -159,33 +161,67 @@ class registro_estudiante : AppCompatActivity() {
                         } catch (e: Exception) {
                             JSONObject()
                         }
+
+                        val sesion = if (codigoRespuesta in 200..299) {
+                            try {
+                                iniciarSesionAutomaticamente(correo, contrasena)
+                            } catch (e: Exception) {
+                                Log.e("REGISTRO_ESTUDIANTE", "Error en login automático", e)
+                                null
+                            }
+                        } else {
+                            null
+                        }
+
                         runOnUiThread {
                             btnRegistro.isEnabled = true
-                            if (codigoRespuesta in 200..299) {
-                                Toast.makeText(
-                                    this,
-                                    respuesta.optString(
-                                        "mensaje",
-                                        "Estudiante registrado correctamente"
-                                    ),
-                                    Toast.LENGTH_LONG
-                                ).show()
 
-                                val intent = Intent(
-                                    this,
-                                    login_estudiante::class.java
-                                )
-                                startActivity(intent)
-                                finish()
+                            if (codigoRespuesta in 200..299) {
+
+                                val idUsuario = sesion?.optLong("idUsuario", -1L) ?: -1L
+                                val token = sesion?.optString("token").orEmpty()
+
+                                if (idUsuario > 0 && token.isNotBlank()) {
+                                    SesionUsuario.guardar(
+                                        this,
+                                        idUsuario,
+                                        "ESTUDIANTE",
+                                        token
+                                    )
+
+                                    Toast.makeText(
+                                        this,
+                                        "¡Registro completado correctamente!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    val intent = Intent(
+                                        this,
+                                        estudiante_inicio::class.java
+                                    )
+
+                                    startActivity(intent)
+                                    finish()
+
+                                } else {
+                                    Toast.makeText(
+                                        this,
+                                        "Registro completado. Inicia sesión para continuar.",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                    startActivity(
+                                        Intent(this, login_estudiante::class.java)
+                                    )
+                                    finish()
+                                }
+
                             } else {
                                 val mensaje = respuesta.optString("mensaje")
                                     .takeIf { it.isNotBlank() && it != "null" }
                                     ?: "Error al registrar estudiante. Código: $codigoRespuesta"
-                                Toast.makeText(
-                                    this,
-                                    mensaje,
-                                    Toast.LENGTH_LONG
-                                ).show()
+
+                                Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
                             }
                         }
                     } catch (e: Exception) {
@@ -217,6 +253,48 @@ class registro_estudiante : AppCompatActivity() {
             finish()
         }
     }
+
+    private fun iniciarSesionAutomaticamente(
+        correo: String,
+        contrasena: String
+    ): JSONObject? {
+        val url = URL("${ApiConfig.BASE_URL}/api/auth/login")
+        val conexion = url.openConnection() as HttpURLConnection
+
+        try {
+            conexion.requestMethod = "POST"
+            conexion.connectTimeout = 10000
+            conexion.readTimeout = 10000
+            conexion.doOutput = true
+            conexion.setRequestProperty(
+                "Content-Type",
+                "application/json; charset=UTF-8"
+            )
+
+            val datos = JSONObject().apply {
+                put("email", correo)
+                put("contrasena", contrasena)
+                put("tipoCuenta", "ESTUDIANTE")
+            }
+
+            conexion.outputStream.use {
+                it.write(datos.toString().toByteArray(Charsets.UTF_8))
+            }
+
+            if (conexion.responseCode != 200) {
+                return null
+            }
+
+            val respuesta = conexion.inputStream
+                .bufferedReader().use { it.readText() }
+
+            return JSONObject(respuesta)
+
+        } finally {
+            conexion.disconnect()
+        }
+    }
+
     override fun onDestroy() {
         executor.shutdown()
         super.onDestroy()
