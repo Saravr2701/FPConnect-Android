@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.login
 
 import android.app.AlertDialog
 import android.content.Intent
@@ -11,6 +11,8 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fpconnect.ApiConfig
+import com.example.fpconnect.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection

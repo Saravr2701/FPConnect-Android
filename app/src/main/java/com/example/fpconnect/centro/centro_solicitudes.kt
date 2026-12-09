@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.centro
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -6,7 +6,9 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.widget.ImageButton
-class SolicitudesCentroActivity : AppCompatActivity() {
+import com.example.fpconnect.R
+
+class centro_solicitudes : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_solicitudes_centro)
@@ -15,7 +17,7 @@ class SolicitudesCentroActivity : AppCompatActivity() {
         val btnAlumnos=findViewById<ImageButton>(R.id.btnAlumnos)
         //btn barrita inferior
         btnAlumnos.setOnClickListener {
-            val intent=Intent(this, AlumnosCentroActivity::class.java)
+            val intent=Intent(this, centro_alumnos::class.java)
             startActivity(intent)
         }
 

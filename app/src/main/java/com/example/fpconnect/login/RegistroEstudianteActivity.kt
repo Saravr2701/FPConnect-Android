@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.login
 
 import android.os.Bundle
 import android.util.Patterns
@@ -11,6 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fpconnect.R
 
 class RegistroEstudianteActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

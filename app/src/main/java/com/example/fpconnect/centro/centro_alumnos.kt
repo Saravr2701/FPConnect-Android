@@ -1,4 +1,4 @@
-package com.example.fpconnect
+package com.example.fpconnect.centro
 
 import android.app.AlertDialog
 import android.os.Bundle
@@ -10,8 +10,9 @@ import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.widget.ImageButton
+import com.example.fpconnect.R
 
-class AlumnosCentroActivity : AppCompatActivity() {
+class centro_alumnos : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alumnos_centro)
@@ -24,11 +25,11 @@ class AlumnosCentroActivity : AppCompatActivity() {
         val btnAlumno2 = findViewById<Button>(R.id.btnVerAlumno2)
 
         btnSolicitudes.setOnClickListener {
-            val intent= Intent(this, SolicitudesCentroActivity::class.java)
+            val intent= Intent(this, centro_solicitudes::class.java)
             startActivity(intent)
             finish()
         }
-        // search alumn
+
         etBuscar.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(
                 s: CharSequence?, start: Int, count: Int, after: Int
@@ -37,14 +38,14 @@ class AlumnosCentroActivity : AppCompatActivity() {
                 s: CharSequence?, start: Int, before: Int, count: Int
             ) {
                 val texto = s.toString().trim()
-                // show u ocult tarje Jesus
+
                 tarjetaJesus.visibility =
                     if ("Jesús Navas".contains(texto, ignoreCase = true) || "DAM".contains(texto, ignoreCase = true)) {
                         View.VISIBLE
                     } else {
                         View.GONE
                     }
-                // show u ocult tarje Choquito
+
                 tarjetaChoquito.visibility =
                     if ("Choquito JR".contains(texto, ignoreCase = true) || "DAW".contains(texto, ignoreCase = true)) {
                         View.VISIBLE

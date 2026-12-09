@@ -16,7 +16,7 @@
 
         <!-- PANTALLA INICIAL -->
         <activity
-            android:name=".BienvenidaActivity"
+            android:name=".login.BienvenidaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
 
@@ -34,27 +34,27 @@
 
         <!-- LOGIN Y REGISTRO -->
         <activity
-            android:name=".LoginEstudianteActivity"
+            android:name=".login.LoginEstudianteActivity"
             android:exported="false" />
 
         <activity
-            android:name=".RegistroEstudianteActivity"
+            android:name=".login.RegistroEstudianteActivity"
             android:exported="false" />
 
         <activity
-            android:name=".LoginEmpresaActivity"
+            android:name=".login.LoginEmpresaActivity"
             android:exported="false" />
 
         <activity
-            android:name=".RegistroEmpresaActivity"
+            android:name=".login.RegistroEmpresaActivity"
             android:exported="false" />
 
         <activity
-            android:name=".LoginCentroActivity"
+            android:name=".login.LoginCentroActivity"
             android:exported="false" />
 
         <activity
-            android:name=".RegistroCentroActivity"
+            android:name=".login.RegistroCentroActivity"
             android:exported="false" />
 
         <!-- PANTALLAS DEL ESTUDIANTE -->
@@ -72,11 +72,11 @@
 
         <!-- PANTALLAS DEL CENTRO EDUCATIVO -->
         <activity
-            android:name=".SolicitudesCentroActivity"
+            android:name=".centro.centro_solicitudes"
             android:exported="false" />
 
         <activity
-            android:name=".AlumnosCentroActivity"
+            android:name=".centro.centro_alumnos"
             android:exported="false" />
 
         <!-- PANTALLAS DE EMPRESA -->

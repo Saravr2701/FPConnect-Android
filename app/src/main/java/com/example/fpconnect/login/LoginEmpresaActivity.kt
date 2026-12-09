@@ -1,27 +1,31 @@
-package com.example.fpconnect
+package com.example.fpconnect.login
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fpconnect.ApiConfig
+import com.example.fpconnect.R
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
-class LoginCentroActivity : AppCompatActivity() {
+class LoginEmpresaActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_login_centro)
-        val etCorreo = findViewById<EditText>(R.id.etCorreoCentro)
-        val etContrasena = findViewById<EditText>(R.id.etContrasenaCentro)
-        val btnLogin = findViewById<Button>(R.id.btnLoginCentro)
-        val txtRegistro = findViewById<TextView>(R.id.txtRegistroCentro)
+        setContentView(R.layout.activity_login_empresa)
+        val etCorreo = findViewById<EditText>(R.id.etCorreoEmpresa)
+        val etContrasena = findViewById<EditText>(R.id.etContrasenaEmpresa)
+        val btnLogin = findViewById<Button>(R.id.btnLoginEmpresa)
+        val txtRegistro = findViewById<TextView>(R.id.txtRegistroEmpresa)
 
+        // INICIAR SESION
         btnLogin.setOnClickListener {
             val email = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
@@ -47,10 +51,12 @@ class LoginCentroActivity : AppCompatActivity() {
                         "Content-Type",
                         "application/json"
                     )
+
+                    // DATOS PARA LA API
                     val datos = JSONObject().apply {
                         put("email", email)
                         put("contrasena", contrasena)
-                        put("tipoCuenta", "CENTRO_EDUCATIVO")
+                        put("tipoCuenta", "EMPRESA")
                     }
                     conexion.outputStream.use {
                         it.write(datos.toString().toByteArray(Charsets.UTF_8))
@@ -65,6 +71,7 @@ class LoginCentroActivity : AppCompatActivity() {
                             it.readText()
                         } ?: ""
                     }
+
                     val respuesta = JSONObject(respuestaTexto)
                     runOnUiThread {
                         btnLogin.isEnabled = true
@@ -78,13 +85,13 @@ class LoginCentroActivity : AppCompatActivity() {
                                 ).show()
                                 return@runOnUiThread
                             }
-                            // Guardar la sesión del centro
+                            // GUARDAR SESION
                             getSharedPreferences(
                                 "FPConnectSesion",
                                 MODE_PRIVATE
                             ).edit().apply {
                                 putLong("idUsuario", idUsuario)
-                                putString("tipoCuenta", "CENTRO_EDUCATIVO")
+                                putString("tipoCuenta", "EMPRESA")
                                 putString("email", email)
                                 apply()
                             }
@@ -94,12 +101,12 @@ class LoginCentroActivity : AppCompatActivity() {
                                 Toast.LENGTH_SHORT
                             ).show()
 
-                            val intent = Intent(
+                            // ENTRAR EN EL INICIO DE EMPRESA
+                            Toast.makeText(
                                 this,
-                                AlumnosCentroActivity::class.java
-                            )
-                            startActivity(intent)
-                            finish()
+                                "Inicio de sesión correcto",
+                                Toast.LENGTH_SHORT
+                            ).show()
                         } else {
                             Toast.makeText(
                                 this,
@@ -111,31 +118,37 @@ class LoginCentroActivity : AppCompatActivity() {
                             ).show()
                         }
                     }
-
-
                 } catch (e: Exception) {
-
-                    android.util.Log.e("LOGIN_CENTRO", "Error al conectar con la API", e)
-
+                    Log.e(
+                        "LOGIN_EMPRESA",
+                        "Error al conectar con la API",
+                        e
+                    )
                     runOnUiThread {
                         btnLogin.isEnabled = true
-
                         Toast.makeText(
                             this,
                             "Error: ${e.localizedMessage}",
                             Toast.LENGTH_LONG
                         ).show()
                     }
-
+                } finally {
+                    conexion?.disconnect()
                 }
             }
         }
+
+        // IR AL REGISTRO
         txtRegistro.setOnClickListener {
             val intent = Intent(
                 this,
-                RegistroCentroActivity::class.java
+                RegistroEmpresaActivity::class.java
             )
             startActivity(intent)
         }
+    }
+    override fun onDestroy() {
+        executor.shutdown()
+        super.onDestroy()
     }
 }
