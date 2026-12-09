@@ -1,6 +1,8 @@
 package com.example.fpconnect.login
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -9,18 +11,20 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fpconnect.ApiConfig
 import com.example.fpconnect.R
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.Executors
 
 class registro_estudiante : AppCompatActivity() {
+    private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.registro_estudiante)
-
-        //find spinne in XML
         val spCiclo = findViewById<Spinner>(R.id.spCicloEstudiante)
-
         val ciclos = arrayOf(
             "Selecciona tu ciclo formativo",
             "DAM - Desarrollo de Aplicaciones Multiplataforma",
@@ -28,25 +32,21 @@ class registro_estudiante : AppCompatActivity() {
             "SMR - Sistemas Microinformáticos y Redes",
             "ASIR - Administración de Sistemas Informáticos",
             "Administración y Finanzas",
-            "Educación  Infantil",
+            "Educación Infantil",
             "Integración Social",
             "Mediación Comunicativa",
             "Proyectos de Edificación",
             "Otros"
         )
-        //creamo el adapt
         val adaptador = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
             ciclos
         )
-        //dseign list despegable
         adaptador.setDropDownViewResource(
             android.R.layout.simple_spinner_dropdown_item
         )
         spCiclo.adapter = adaptador
-
-        //find field form
         val etNombre = findViewById<EditText>(R.id.etNombreEstudiante)
         val etApellidos = findViewById<EditText>(R.id.etApellidosEstudiante)
         val etCentro = findViewById<EditText>(R.id.etCentroEstudiante)
@@ -64,28 +64,150 @@ class registro_estudiante : AppCompatActivity() {
             val correo = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
             val confirmar = etConfirmar.text.toString()
-
-            //comrpobamo los fields
-            if (nombre.isEmpty() || apellidos.isEmpty() || centro.isEmpty() || correo.isEmpty() || contrasena.isEmpty() || confirmar.isEmpty()) {
-                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
+            // Valid
+            if (nombre.isEmpty() || apellidos.isEmpty() ||
+                centro.isEmpty() || correo.isEmpty() ||
+                contrasena.isEmpty() || confirmar.isEmpty()
+            ) {
+                Toast.makeText(
+                    this,
+                    "Rellena todos los campos",
+                    Toast.LENGTH_SHORT
+                ).show()
             } else if (spCiclo.selectedItemPosition == 0) {
-                Toast.makeText(this, "Selecciona un ciclo formativo", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Selecciona un ciclo formativo",
+                    Toast.LENGTH_SHORT
+                ).show()
             } else if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
                 etCorreo.error = "Correo electrónico no válido"
             } else if (contrasena != confirmar) {
                 etConfirmar.error = "Las contraseñas no coinciden"
             } else if (!cbTerminos.isChecked) {
-                Toast.makeText(this, "Debes aceptar los permisos web", Toast.LENGTH_SHORT)
-                    .show()
-            } else {
                 Toast.makeText(
                     this,
-                    "Datos correctos. Pendiente de guardar el registro",
-                    Toast.LENGTH_LONG
+                    "Debes aceptar los permisos web",
+                    Toast.LENGTH_SHORT
                 ).show()
+
+            } else {
+                // covert ciclo a cod postgre
+                val ciclo = when (spCiclo.selectedItemPosition) {
+                    1 -> "DAM"
+                    2 -> "DAW"
+                    3 -> "SMR"
+                    4 -> "ASIR"
+                    5 -> "ADE"
+                    6 -> "EDUCACION_INFANTIL"
+                    7 -> "INTEGRACION_SOCIAL"
+                    8 -> "MEDIACION_COMUNICATIVA"
+                    9 -> "PROYECTOS_EDIFICACION"
+                    else -> "OTRO"
+                }
+                // data api
+                val datos = JSONObject().apply {
+                    put("nombre", nombre)
+                    put("apellidos", apellidos)
+                    put("centro", centro)
+                    put("ciclo", ciclo)
+                    put("email", correo)
+                    put("contrasena", contrasena)
+                    put("aceptaTerminos", cbTerminos.isChecked)
+                }
+
+                btnRegistro.isEnabled = false
+                executor.execute {
+                    var conexion: HttpURLConnection? = null
+                    try {
+                        val url = URL(
+                            "${ApiConfig.BASE_URL}/api/auth/registro/estudiante"
+                        )
+
+                        conexion = url.openConnection() as HttpURLConnection
+                        conexion.requestMethod = "POST"
+                        conexion.connectTimeout = 10000
+                        conexion.readTimeout = 10000
+                        conexion.doOutput = true
+                        conexion.setRequestProperty(
+                            "Content-Type",
+                            "application/json; charset=UTF-8"
+                        )
+                        conexion.setRequestProperty(
+                            "Accept",
+                            "application/json"
+                        )
+                        // send datos
+                        conexion.outputStream.use {
+                            it.write(
+                                datos.toString().toByteArray(Charsets.UTF_8)
+                            )
+                        }
+                        // anwser api
+                        val codigoRespuesta = conexion.responseCode
+                        val respuestaTexto = if (codigoRespuesta in 200..299) {
+                            conexion.inputStream.bufferedReader().use {
+                                it.readText()
+                            }
+                        } else {
+                            conexion.errorStream?.bufferedReader()?.use {
+                                it.readText()
+                            } ?: ""
+                        }
+                        val respuesta = try {
+                            JSONObject(respuestaTexto)
+                        } catch (e: Exception) {
+                            JSONObject()
+                        }
+                        runOnUiThread {
+                            btnRegistro.isEnabled = true
+                            if (codigoRespuesta in 200..299) {
+                                Toast.makeText(
+                                    this,
+                                    respuesta.optString(
+                                        "mensaje",
+                                        "Estudiante registrado correctamente"
+                                    ),
+                                    Toast.LENGTH_LONG
+                                ).show()
+
+                                val intent = Intent(
+                                    this,
+                                    login_estudiante::class.java
+                                )
+                                startActivity(intent)
+                                finish()
+                            } else {
+                                val mensaje = respuesta.optString("mensaje")
+                                    .takeIf { it.isNotBlank() && it != "null" }
+                                    ?: "Error al registrar estudiante. Código: $codigoRespuesta"
+                                Toast.makeText(
+                                    this,
+                                    mensaje,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        Log.e(
+                            "REGISTRO_ESTUDIANTE",
+                            "Error al conectar con la API",
+                            e
+                        )
+                        runOnUiThread {
+                            btnRegistro.isEnabled = true
+                            Toast.makeText(
+                                this,
+                                "Error de conexión: ${e.localizedMessage}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    } finally {
+                        conexion?.disconnect()
+                    }
+                }
             }
         }
-        // back inicio sesioon
         txtVolverLogin.setOnClickListener {
             val intent = Intent(
                 this,
@@ -94,5 +216,9 @@ class registro_estudiante : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
+    override fun onDestroy() {
+        executor.shutdown()
+        super.onDestroy()
     }
 }
