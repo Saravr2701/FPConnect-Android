@@ -25,7 +25,14 @@ class login_centro : AppCompatActivity() {
         val etContrasena = findViewById<EditText>(R.id.etContrasenaCentro)
         val btnLogin = findViewById<Button>(R.id.btnLoginCentro)
         val txtRegistro = findViewById<TextView>(R.id.txtRegistroCentro)
+        val btnVolver = findViewById<TextView>(R.id.btnVolverLoginCentro)
 
+        btnVolver.setOnClickListener {
+            val intent = Intent(this, Bienvenida::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+            finish()
+        }
         btnLogin.setOnClickListener {
             val email = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
@@ -82,7 +89,7 @@ class login_centro : AppCompatActivity() {
                                 ).show()
                                 return@runOnUiThread
                             }
-                            // Guardar la sesión del centro
+                            // save sesion
                             getSharedPreferences(
                                 "FPConnectSesion",
                                 MODE_PRIVATE
@@ -118,9 +125,7 @@ class login_centro : AppCompatActivity() {
 
 
                 } catch (e: Exception) {
-
                     Log.e("LOGIN_CENTRO", "Error al conectar con la API", e)
-
                     runOnUiThread {
                         btnLogin.isEnabled = true
 
