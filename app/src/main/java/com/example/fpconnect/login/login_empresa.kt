@@ -24,8 +24,16 @@ class login_empresa : AppCompatActivity() {
         val etContrasena = findViewById<EditText>(R.id.etContrasenaEmpresa)
         val btnLogin = findViewById<Button>(R.id.btnLoginEmpresa)
         val txtRegistro = findViewById<TextView>(R.id.txtRegistroEmpresa)
+        val btnVolver = findViewById<TextView>(R.id.btnVolverLoginEmpresa)
 
-        // INICIAR SESION
+        btnVolver.setOnClickListener {
+            val intent = Intent(this, Bienvenida::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+            finish()
+        }
+
+        // ini sesion
         btnLogin.setOnClickListener {
             val email = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
@@ -52,7 +60,7 @@ class login_empresa : AppCompatActivity() {
                         "application/json"
                     )
 
-                    // DATOS PARA LA API
+                    // datos api
                     val datos = JSONObject().apply {
                         put("email", email)
                         put("contrasena", contrasena)
@@ -85,7 +93,7 @@ class login_empresa : AppCompatActivity() {
                                 ).show()
                                 return@runOnUiThread
                             }
-                            // GUARDAR SESION
+                            // save SESION
                             getSharedPreferences(
                                 "FPConnectSesion",
                                 MODE_PRIVATE
@@ -100,8 +108,6 @@ class login_empresa : AppCompatActivity() {
                                 "¡Bienvenido!",
                                 Toast.LENGTH_SHORT
                             ).show()
-
-                            // ENTRAR EN EL INICIO DE EMPRESA
                             Toast.makeText(
                                 this,
                                 "Inicio de sesión correcto",
@@ -138,7 +144,6 @@ class login_empresa : AppCompatActivity() {
             }
         }
 
-        // IR AL REGISTRO
         txtRegistro.setOnClickListener {
             val intent = Intent(
                 this,

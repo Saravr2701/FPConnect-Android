@@ -60,8 +60,13 @@ class registro_empresa : AppCompatActivity() {
         val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosEmpresa)
         val btnRegistro = findViewById<Button>(R.id.btnRegistroEmpresa)
         val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLoginEmpresa)
+        val btnVolver =findViewById<TextView>(R.id.btnVolverRegistroEmpresa)
+        btnVolver.setOnClickListener {
+            val intent= Intent(this, login_empresa::class.java)
+            startActivity(intent)
+            finish()
+        }
 
-        // REGISTRO DE EMPRESA
         btnRegistro.setOnClickListener {
             val nombre = etNombre.text.toString().trim()
             val cif = etCif.text.toString().trim()
@@ -72,7 +77,7 @@ class registro_empresa : AppCompatActivity() {
             val confirmar = etConfirmar.text.toString()
             val sector = spSector.selectedItem.toString()
 
-            // VALIDACIONES
+            // Validacisao
             if (nombre.isEmpty() || cif.isEmpty() ||
                 ciudad.isEmpty() || direccion.isEmpty() ||
                 correo.isEmpty() || contrasena.isEmpty() ||
@@ -101,7 +106,7 @@ class registro_empresa : AppCompatActivity() {
                 ).show()
             } else {
 
-                // PREPARAR LOS DATOS PARA LA API
+                // datos api
                 val datos = JSONObject().apply {
                     put("nombre", nombre)
                     put("cif", cif)
@@ -113,7 +118,7 @@ class registro_empresa : AppCompatActivity() {
                     put("aceptaTerminos", cbTerminos.isChecked)
                 }
                 btnRegistro.isEnabled = false
-                // CONECTAR CON INTELLIJ
+                // connect intel
                 executor.execute {
                     var conexion: HttpURLConnection? = null
                     try {
@@ -133,7 +138,7 @@ class registro_empresa : AppCompatActivity() {
                             "Accept",
                             "application/json"
                         )
-                        // ENVIAR LOS DATOS
+                        // Send datos
                         conexion.outputStream.use {
                             it.write(
                                 datos.toString().toByteArray(Charsets.UTF_8)
@@ -206,7 +211,6 @@ class registro_empresa : AppCompatActivity() {
             }
         }
 
-        // VOLVER AL LOGIN
         txtVolverLogin.setOnClickListener {
             val intent = Intent(
                 this,

@@ -11,6 +11,20 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="25dp">
+
+        <TextView
+            android:id="@+id/btnVolverRegistroEmpresa"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="←"
+            android:textSize="30sp"
+            android:textColor="#167BB5"
+            android:contentDescription="Volver al inicio de sesión"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"/>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
