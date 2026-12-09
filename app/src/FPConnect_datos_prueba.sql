@@ -16,7 +16,10 @@ VALUES
     ('empresa.guadaltel@fpconnect.test','HASH_DEMO_NO_VALIDO', 'EMPRESA'),
     ('empresa.isotrol@fpconnect.test',  'HASH_DEMO_NO_VALIDO', 'EMPRESA'),
     ('empresa.soltel@fpconnect.test',   'HASH_DEMO_NO_VALIDO', 'EMPRESA'),
-    ('empresa.gmv@fpconnect.test',      'HASH_DEMO_NO_VALIDO', 'EMPRESA')
+    ('empresa.gmv@fpconnect.test',      'HASH_DEMO_NO_VALIDO', 'EMPRESA'),
+    -- Usuarios de prueba del centro educativo
+    ('jesus.navas.demo@fpconnect.test', 'HASH_DEMO_NO_VALIDO', 'ESTUDIANTE'),
+    ('choquito.jr.demo@fpconnect.test', 'HASH_DEMO_NO_VALIDO', 'ESTUDIANTE')
 ON CONFLICT (LOWER(email)) DO NOTHING;
 
 INSERT INTO centro_educativo (id_usuario, nombre, ciudad, pais)
@@ -98,6 +101,30 @@ JOIN usuario uc
     ON uc.id_usuario = c.id_usuario
 WHERE LOWER(u.email) = LOWER('estudiante.demo@fpconnect.test')
   AND LOWER(uc.email) = LOWER('centro.demo@fpconnect.test')
+ON CONFLICT (id_usuario) DO NOTHING;
+
+-- Perfiles de Jesús Navas y Choquito JR (mismo centro que Saul)
+INSERT INTO estudiante
+    (id_usuario, nombre, apellido1, apellido2,
+     ciudad, pais, id_usuario_centro, estudios)
+SELECT
+    u.id_usuario,
+    datos.nombre,
+    datos.apellido1,
+    datos.apellido2,
+    'Sevilla',
+    'España',
+    c.id_usuario,
+    datos.estudios::fpconnect.estudios_enum
+FROM (
+    VALUES
+        ('jesus.navas.demo@fpconnect.test', 'Jesús', 'Navas', '', 'DAM'),
+        ('choquito.jr.demo@fpconnect.test', 'Choquito', 'JR', '', 'DAM')
+) AS datos(email, nombre, apellido1, apellido2, estudios)
+JOIN usuario u ON LOWER(u.email) = LOWER(datos.email)
+CROSS JOIN centro_educativo c
+JOIN usuario uc ON uc.id_usuario = c.id_usuario
+WHERE LOWER(uc.email) = LOWER('centro.demo@fpconnect.test')
 ON CONFLICT (id_usuario) DO NOTHING;
 
 INSERT INTO habilidad (nombre)
@@ -398,3 +425,16 @@ JOIN usuario u
     ON u.id_usuario = e.id_usuario
 WHERE LOWER(u.email) = LOWER('estudiante.demo@fpconnect.test')
 ORDER BY h.nombre;
+
+-- Comprobar los alumnos vinculados al Centro FP de Pruebas
+SELECT
+    e.nombre,
+    e.apellido1,
+    e.apellido2,
+    e.estudios,
+    c.nombre AS centro_educativo
+FROM estudiante e
+JOIN centro_educativo c ON c.id_usuario = e.id_usuario_centro
+JOIN usuario uc ON uc.id_usuario = c.id_usuario
+WHERE LOWER(uc.email) = LOWER('centro.demo@fpconnect.test')
+ORDER BY e.id_usuario;

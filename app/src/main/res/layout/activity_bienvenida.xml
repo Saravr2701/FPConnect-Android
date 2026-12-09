@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9FD"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="25dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FPConnect"
+            android:textSize="45sp"
+            android:textStyle="bold"
+            android:textColor="#167BB5"
+            android:layout_marginBottom="12dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Conectamos tu formación con tu futuro"
+            android:textSize="18sp"
+            android:textColor="#555555"
+            android:gravity="center"
+            android:layout_marginBottom="55dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Cómo quieres entrar?"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#167BB5"
+            android:layout_marginBottom="30dp"/>
+        <Button
+            android:id="@+id/btnEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Estudiante"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"
+            android:layout_marginBottom="18dp"/>
+        <Button
+            android:id="@+id/btnEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Empresa"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"
+            android:layout_marginBottom="18dp"/>
+        <Button
+            android:id="@+id/btnCentro"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Centro educativo"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9FD"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="25dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FPConnect"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#167BB5"
+            android:gravity="center"
+            android:layout_marginBottom="10dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registro de empresa"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#555555"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"/>
+        <EditText
+            android:id="@+id/etNombreEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Nombre de la empresa"
+            android:inputType="textCapWords"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etCifEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="CIF/NIF de la empresa"
+            android:inputType="textCapCharacters"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etCiudadEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Ciudad"
+            android:inputType="textCapWords"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etDireccionEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Dirección de la empresa"
+            android:inputType="textPostalAddress"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿A qué sector pertenece tu empresa?"
+            android:textSize="16sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="8dp"/>
+        <Spinner
+            android:id="@+id/spSectorEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etCorreoRegistroEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etContrasenaRegistroEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etConfirmarContrasenaEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Confirmar contraseña"
+            android:inputType="textPassword"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp"/>
+        <CheckBox
+            android:id="@+id/cbTerminosEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Acepto los términos y condiciones"
+            android:textSize="14sp"
+            android:layout_marginBottom="25dp"/>
+        <Button
+            android:id="@+id/btnRegistroEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Registrarse"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"
+            android:layout_marginBottom="15dp"/>
+        <TextView
+            android:id="@+id/txtVolverLoginEmpresa"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="¿Ya tienes cuenta? Inicia sesión"
+            android:textSize="15sp"
+            android:textColor="#167BB5"/>
+    </LinearLayout>
+</ScrollView>

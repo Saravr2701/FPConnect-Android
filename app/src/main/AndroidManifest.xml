@@ -4,9 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-
         android:usesCleartextTraffic="true"
-
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -15,15 +13,54 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FPConnect">
+
+        <!-- PANTALLA INICIAL -->
         <activity
-            android:name=".estudiante.estudiante_inicio"
+            android:name=".BienvenidaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- LOGIN Y REGISTRO -->
+        <activity
+            android:name=".LoginEstudianteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegistroEstudianteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LoginEmpresaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegistroEmpresaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LoginCentroActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegistroCentroActivity"
+            android:exported="false" />
+
+        <!-- PANTALLAS DEL ESTUDIANTE -->
+        <activity
+            android:name=".estudiante.estudiante_inicio"
+            android:exported="false" />
 
         <activity
             android:name=".estudiante.estudiante_solicitudes"
@@ -32,5 +69,16 @@
         <activity
             android:name=".estudiante.estudiante_perfil"
             android:exported="false" />
+
+        <!-- PANTALLAS DEL CENTRO EDUCATIVO -->
+        <activity
+            android:name=".SolicitudesCentroActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AlumnosCentroActivity"
+            android:exported="false" />
+
     </application>
+
 </manifest>

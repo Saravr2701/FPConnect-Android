@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9FD"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="25dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FPConnect"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#167BB5"
+            android:gravity="center"
+            android:layout_marginBottom="10dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registro de estudiante"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#555555"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"/>
+        <EditText
+            android:id="@+id/etNombreEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Nombre"
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etApellidosEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Apellidos"
+            android:inputType="textPersonName"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etCentroEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Centro educativo"
+            android:inputType="textCapWords"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Qué estás estudiando?"
+            android:textSize="16sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="8dp"/>
+        <!--El spinne e una list of despegale-->
+        <Spinner
+            android:id="@+id/spCicloEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etCorreoRegistroEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etContrasenaRegistroEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"/>
+        <EditText
+            android:id="@+id/etConfirmarContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Confirmar contraseña"
+            android:inputType="textPassword"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp"/>
+        <CheckBox
+            android:id="@+id/cbTerminosEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Acepto los términos y condiciones"
+            android:textSize="14sp"
+            android:layout_marginBottom="25dp"/>
+        <Button
+            android:id="@+id/btnRegistroEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Registrarse"
+            android:textSize="17sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"
+            android:layout_marginBottom="15dp"/>
+        <TextView
+            android:id="@+id/txtVolverLogin"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="¿Ya tienes cuenta? Inicia sesión"
+            android:textSize="15sp"
+            android:textColor="#167BB5"/>
+    </LinearLayout>
+</ScrollView>
