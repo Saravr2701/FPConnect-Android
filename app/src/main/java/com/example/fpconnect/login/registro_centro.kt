@@ -1,92 +1,105 @@
 package com.example.fpconnect.login
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.ApiConfig
 import com.example.fpconnect.R
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
-class RegistroEmpresaActivity : AppCompatActivity() {
+class registro_centro : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
+    private val ciclos = arrayOf(
+        "DAM - Desarrollo de Aplicaciones Multiplataforma",
+        "DAW - Desarrollo de Aplicaciones Web",
+        "SMR - Sistemas Microinformáticos y Redes",
+        "ASIR - Administración de Sistemas Informáticos",
+        "Administración y Finanzas",
+        "Educación Infantil",
+        "Integración Social",
+        "Mediación Comunicativa",
+        "Proyectos de Edificación",
+        "Otro"
+    )
+    private val seleccionados = mutableSetOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.registro_empresa)
-        val spSector = findViewById<Spinner>(R.id.spSectorEmpresa)
-        val sectores = arrayOf(
-            "Selecciona un sector profesional",
-            "Informática y Comunicaciones",
-            "Administración y Gestión",
-            "Comercio y Marketing",
-            "Sanidad",
-            "Servicios Socioculturales y a la Comunidad",
-            "Edificación y Obra Civil",
-            "Electricidad y Electrónica",
-            "Hostelería y Turismo",
-            "Transporte y Mantenimiento de Vehículos",
-            "Imagen y Sonido",
-            "Actividades Físicas y Deportivas",
-            "Otro"
-        )
+        setContentView(R.layout.registro_centro)
+        val btnCiclos = findViewById<Button>(R.id.btnSeleccionarCiclos)
+        val txtCiclos = findViewById<TextView>(R.id.txtCiclosSeleccionados)
 
-        val adaptador = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_item,
-            sectores
-        )
-        adaptador.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
-        )
-        spSector.adapter = adaptador
-        val etNombre = findViewById<EditText>(R.id.etNombreEmpresa)
-        val etCif = findViewById<EditText>(R.id.etCifEmpresa)
-        val etCiudad = findViewById<EditText>(R.id.etCiudadEmpresa)
-        val etDireccion = findViewById<EditText>(R.id.etDireccionEmpresa)
-        val etCorreo = findViewById<EditText>(R.id.etCorreoRegistroEmpresa)
-        val etContrasena = findViewById<EditText>(R.id.etContrasenaRegistroEmpresa)
-        val etConfirmar = findViewById<EditText>(R.id.etConfirmarContrasenaEmpresa)
-        val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosEmpresa)
-        val btnRegistro = findViewById<Button>(R.id.btnRegistroEmpresa)
-        val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLoginEmpresa)
+        val etNombre = findViewById<EditText>(R.id.etNombreCentro)
+        val etCodigo = findViewById<EditText>(R.id.etCodigoCentro)
+        val etCiudad = findViewById<EditText>(R.id.etCiudadCentro)
+        val etDireccion = findViewById<EditText>(R.id.etDireccionCentro)
+        val etCorreo = findViewById<EditText>(R.id.etCorreoRegistroCentro)
+        val etContrasena = findViewById<EditText>(R.id.etContrasenaRegistroCentro)
+        val etConfirmar = findViewById<EditText>(R.id.etConfirmarContrasenaCentro)
+        val cbTerminos = findViewById<CheckBox>(R.id.cbTerminosCentro)
+        val btnRegistro = findViewById<Button>(R.id.btnRegistroCentro)
+        val txtVolverLogin = findViewById<TextView>(R.id.txtVolverLoginCentro)
 
-        // REGISTRO DE EMPRESA
+        // Selección de ciclos formativos
+        btnCiclos.setOnClickListener {
+            val marcados = BooleanArray(ciclos.size) {
+                seleccionados.contains(ciclos[it])
+            }
+            AlertDialog.Builder(this)
+                .setTitle("Selecciona los ciclos formativos")
+                .setMultiChoiceItems(ciclos, marcados) { _, posicion, marcado -> marcados[posicion] = marcado
+                }
+                .setPositiveButton("Aceptar") { _, _ ->
+                    seleccionados.clear()
+                    for (i in ciclos.indices) {
+                        if (marcados[i]) {
+                            seleccionados.add(ciclos[i])
+                        }
+                    }
+                    txtCiclos.text = if (seleccionados.isEmpty()) {
+                        "Ningún ciclo seleccionado"
+                    } else {
+                        seleccionados.joinToString(", ")
+                    }
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
+        }
+        // Registro del centro
         btnRegistro.setOnClickListener {
             val nombre = etNombre.text.toString().trim()
-            val cif = etCif.text.toString().trim()
+            val codigo = etCodigo.text.toString().trim()
             val ciudad = etCiudad.text.toString().trim()
             val direccion = etDireccion.text.toString().trim()
             val correo = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
             val confirmar = etConfirmar.text.toString()
-            val sector = spSector.selectedItem.toString()
 
-            // VALIDACIONES
-            if (nombre.isEmpty() || cif.isEmpty() ||
-                ciudad.isEmpty() || direccion.isEmpty() ||
-                correo.isEmpty() || contrasena.isEmpty() ||
-                confirmar.isEmpty()
+            // Validaciones
+            if (nombre.isEmpty() || ciudad.isEmpty() ||
+                direccion.isEmpty() || correo.isEmpty() ||
+                contrasena.isEmpty() || confirmar.isEmpty()
             ) {
                 Toast.makeText(
                     this,
-                    "Rellena todos los campos",
+                    "Rellena todos los campos obligatorios",
                     Toast.LENGTH_SHORT
                 ).show()
-            } else if (spSector.selectedItemPosition == 0) {
+            } else if (seleccionados.isEmpty()) {
                 Toast.makeText(
                     this,
-                    "Selecciona un sector profesional",
+                    "Selecciona al menos un ciclo formativo",
                     Toast.LENGTH_SHORT
                 ).show()
             } else if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
@@ -95,31 +108,31 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                 etConfirmar.error = "Las contraseñas no coinciden"
             } else if (!cbTerminos.isChecked) {
                 Toast.makeText(
-                    this,
-                    "Debes aceptar los términos y condiciones",
-                    Toast.LENGTH_SHORT
+                    this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT
                 ).show()
             } else {
-
-                // PREPARAR LOS DATOS PARA LA API
+                // Convertir los ciclos a los códigos de PostgreSQL
+                val ciclosJson = JSONArray()
+                seleccionados.forEach { ciclo ->
+                    ciclosJson.put(convertirCiclo(ciclo))
+                }
+                // Preparar los datos para la API
                 val datos = JSONObject().apply {
                     put("nombre", nombre)
-                    put("cif", cif)
+                    put("codigo", codigo)
                     put("ciudad", ciudad)
                     put("direccion", direccion)
-                    put("sector", sector)
+                    put("ciclos", ciclosJson)
                     put("email", correo)
                     put("contrasena", contrasena)
                     put("aceptaTerminos", cbTerminos.isChecked)
                 }
                 btnRegistro.isEnabled = false
-                // CONECTAR CON INTELLIJ
+                // Conectar con IntelliJ
                 executor.execute {
                     var conexion: HttpURLConnection? = null
                     try {
-                        val url = URL(
-                            "${ApiConfig.BASE_URL}/api/auth/registro/empresa"
-                        )
+                        val url = URL("${ApiConfig.BASE_URL}/api/auth/registro/centro")
                         conexion = url.openConnection() as HttpURLConnection
                         conexion.requestMethod = "POST"
                         conexion.connectTimeout = 10000
@@ -133,15 +146,13 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                             "Accept",
                             "application/json"
                         )
-                        // ENVIAR LOS DATOS
+                        // Enviar JSON
                         conexion.outputStream.use {
-                            it.write(
-                                datos.toString().toByteArray(Charsets.UTF_8)
-                            )
+                            it.write(datos.toString().toByteArray(Charsets.UTF_8))
                         }
+
                         val codigoRespuesta = conexion.responseCode
                         val respuestaTexto = if (codigoRespuesta in 200..299) {
-
                             conexion.inputStream.bufferedReader().use {
                                 it.readText()
                             }
@@ -151,7 +162,11 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                             } ?: ""
                         }
                         val respuesta = try {
-                            JSONObject(respuestaTexto)
+                            if (respuestaTexto.isNotBlank()) {
+                                JSONObject(respuestaTexto)
+                            } else {
+                                JSONObject()
+                            }
                         } catch (e: Exception) {
                             JSONObject()
                         }
@@ -162,22 +177,25 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                                     this,
                                     respuesta.optString(
                                         "mensaje",
-                                        "Empresa registrada correctamente"
+                                        "Centro educativo registrado correctamente"
                                     ),
                                     Toast.LENGTH_LONG
                                 ).show()
-                                // VOLVER AL LOGIN
+
+                                // Volver al login
                                 val intent = Intent(
                                     this,
-                                    LoginEmpresaActivity::class.java
+                                    login_centro::class.java
                                 )
                                 startActivity(intent)
                                 finish()
+
                             } else {
-                                val mensaje = respuesta.optString(
-                                    "mensaje",
-                                    "Error al registrar la empresa"
-                                )
+                                val mensaje = respuesta.optString("mensaje")
+                                    .takeIf { it.isNotBlank() && it != "null" }
+                                    ?: respuesta.optString("detail")
+                                        .takeIf { it.isNotBlank() && it != "null" }
+                                    ?: "No se pudo completar el registro. Código: $codigoRespuesta"
                                 Toast.makeText(
                                     this,
                                     mensaje,
@@ -187,7 +205,7 @@ class RegistroEmpresaActivity : AppCompatActivity() {
                         }
                     } catch (e: Exception) {
                         Log.e(
-                            "REGISTRO_EMPRESA",
+                            "REGISTRO_CENTRO",
                             "Error al conectar con la API",
                             e
                         )
@@ -206,14 +224,31 @@ class RegistroEmpresaActivity : AppCompatActivity() {
             }
         }
 
-        // VOLVER AL LOGIN
+        // Volver al login
         txtVolverLogin.setOnClickListener {
             val intent = Intent(
                 this,
-                LoginEmpresaActivity::class.java
+                login_centro::class.java
             )
             startActivity(intent)
             finish()
+        }
+    }
+
+    // Convertir los nombres de los ciclos a los códigos de la base de datos
+    private fun convertirCiclo(ciclo: String): String {
+        return when (ciclo) {
+            "DAM - Desarrollo de Aplicaciones Multiplataforma" -> "DAM"
+            "DAW - Desarrollo de Aplicaciones Web" -> "DAW"
+            "SMR - Sistemas Microinformáticos y Redes" -> "SMR"
+            "ASIR - Administración de Sistemas Informáticos" -> "ASIR"
+            "Administración y Finanzas" -> "ADE"
+            "Educación Infantil" -> "EDUCACION_INFANTIL"
+            "Integración Social" -> "INTEGRACION_SOCIAL"
+            "Mediación Comunicativa" -> "MEDIACION_COMUNICATIVA"
+            "Proyectos de Edificación" -> "PROYECTOS_EDIFICACION"
+            "Otro" -> "OTRO"
+            else -> ciclo
         }
     }
     override fun onDestroy() {

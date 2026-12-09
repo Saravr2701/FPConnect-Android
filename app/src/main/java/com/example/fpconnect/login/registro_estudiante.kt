@@ -13,7 +13,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.R
 
-class RegistroEstudianteActivity : AppCompatActivity() {
+class registro_estudiante : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.registro_estudiante)
@@ -89,7 +89,7 @@ class RegistroEstudianteActivity : AppCompatActivity() {
         txtVolverLogin.setOnClickListener {
             val intent = Intent(
                 this,
-                LoginEstudianteActivity::class.java
+                login_estudiante::class.java
             )
             startActivity(intent)
             finish()

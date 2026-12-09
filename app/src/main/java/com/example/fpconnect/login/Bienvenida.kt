@@ -7,7 +7,7 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.R
 
-class BienvenidaActivity : AppCompatActivity() {
+class Bienvenida : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.bienvenida)
@@ -34,14 +34,14 @@ class BienvenidaActivity : AppCompatActivity() {
                         // Abrir login del estudiante
                         val intent = Intent(
                             this,
-                            LoginEstudianteActivity::class.java
+                            login_estudiante::class.java
                         )
                         startActivity(intent)
                     } else {
                         // Abrir registro del estudiante
                         val intent = Intent(
                             this,
-                            RegistroEstudianteActivity::class.java
+                            registro_estudiante::class.java
                         )
                         startActivity(intent)
                     }
@@ -50,14 +50,14 @@ class BienvenidaActivity : AppCompatActivity() {
                         // Abrir login de empresa
                         val intent = Intent(
                             this,
-                            LoginEmpresaActivity::class.java
+                            login_empresa::class.java
                         )
                         startActivity(intent)
                     } else {
                         // Abrir registro de empresa
                         val intent = Intent(
                             this,
-                            RegistroEmpresaActivity::class.java
+                            registro_empresa::class.java
                         )
                         startActivity(intent)
                     }
@@ -66,14 +66,14 @@ class BienvenidaActivity : AppCompatActivity() {
                         // Abrir login del centro
                         val intent = Intent(
                             this,
-                            LoginCentroActivity::class.java
+                            login_centro::class.java
                         )
                         startActivity(intent)
                     } else {
                         // Abrir registro del centro
                         val intent = Intent(
                             this,
-                            RegistroCentroActivity::class.java
+                            registro_centro::class.java
                         )
                         startActivity(intent)
                     }

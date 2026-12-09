@@ -8,7 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.fpconnect.R
 
-class LoginEstudianteActivity : AppCompatActivity() {
+class login_estudiante : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.login_estudiante)
@@ -25,7 +25,7 @@ class LoginEstudianteActivity : AppCompatActivity() {
         txtRegistro.setOnClickListener {
             val intent = Intent(
                 this,
-                RegistroEstudianteActivity::class.java
+                registro_estudiante::class.java
             )
             startActivity(intent)
         }
