@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/fondo_tarjeta_centro"
+    android:padding="18dp"
+    android:layout_marginBottom="15dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="15dp">
+        <TextView
+            android:id="@+id/txtInicialAlumnoCentro"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:background="@drawable/fondo_avatar_centro"
+            android:text="A"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#145B7A"
+            android:gravity="center"
+            android:layout_marginEnd="15dp" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/txtNombreAlumnoCentro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre alumno"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textColor="#145B7A" />
+            <TextView
+                android:id="@+id/txtEstudiosAlumnoCentro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DAM - 2º curso"
+                android:textSize="15sp"
+                android:textColor="#1684B8"
+                android:layout_marginTop="5dp" />
+            <TextView
+                android:id="@+id/txtDescripcionAlumnoCentro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Descripción del alumno"
+                android:textSize="13sp"
+                android:textColor="#555555"
+                android:layout_marginTop="5dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <Button
+        android:id="@+id/btnVerAlumnoCentro"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Ver alumno"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:backgroundTint="#5AA1DC" />
+
+</LinearLayout>
