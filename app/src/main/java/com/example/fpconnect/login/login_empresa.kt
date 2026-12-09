@@ -14,6 +14,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import com.example.fpconnect.empresa.EmpresaInicio
 
 class login_empresa : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
@@ -103,16 +104,19 @@ class login_empresa : AppCompatActivity() {
                                 putString("email", email)
                                 apply()
                             }
+
                             Toast.makeText(
                                 this,
                                 "¡Bienvenido!",
                                 Toast.LENGTH_SHORT
                             ).show()
-                            Toast.makeText(
+                            val intent = Intent(
                                 this,
-                                "Inicio de sesión correcto",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                                EmpresaInicio::class.java
+                            )
+                            startActivity(intent)
+                            finish()
+
                         } else {
                             Toast.makeText(
                                 this,
