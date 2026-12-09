@@ -20,7 +20,7 @@ class LoginCentroActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_login_centro)
+        setContentView(R.layout.login_centro)
         val etCorreo = findViewById<EditText>(R.id.etCorreoCentro)
         val etContrasena = findViewById<EditText>(R.id.etContrasenaCentro)
         val btnLogin = findViewById<Button>(R.id.btnLoginCentro)

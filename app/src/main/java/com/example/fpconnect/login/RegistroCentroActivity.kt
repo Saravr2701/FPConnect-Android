@@ -36,7 +36,7 @@ class RegistroCentroActivity : AppCompatActivity() {
     private val seleccionados = mutableSetOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_registro_centro)
+        setContentView(R.layout.registro_centro)
         val btnCiclos = findViewById<Button>(R.id.btnSeleccionarCiclos)
         val txtCiclos = findViewById<TextView>(R.id.txtCiclosSeleccionados)
 

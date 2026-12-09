@@ -19,7 +19,7 @@ class LoginEmpresaActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_login_empresa)
+        setContentView(R.layout.login_empresa)
         val etCorreo = findViewById<EditText>(R.id.etCorreoEmpresa)
         val etContrasena = findViewById<EditText>(R.id.etContrasenaEmpresa)
         val btnLogin = findViewById<Button>(R.id.btnLoginEmpresa)

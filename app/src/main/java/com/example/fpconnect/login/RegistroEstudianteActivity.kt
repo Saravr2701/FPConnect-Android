@@ -16,7 +16,7 @@ import com.example.fpconnect.R
 class RegistroEstudianteActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_registro_estudiante)
+        setContentView(R.layout.registro_estudiante)
 
         //find spinne in XML
         val spCiclo = findViewById<Spinner>(R.id.spCicloEstudiante)

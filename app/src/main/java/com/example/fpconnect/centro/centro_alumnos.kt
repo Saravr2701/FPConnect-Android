@@ -15,7 +15,7 @@ import com.example.fpconnect.R
 class centro_alumnos : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_alumnos_centro)
+        setContentView(R.layout.centro_alumnos)
         val etBuscar = findViewById<EditText>(R.id.etBuscarAlumnoCentro)
         val tarjetaJesus = findViewById<View>(R.id.tarjetaAlumnoJesus)
         val tarjetaChoquito = findViewById<View>(R.id.tarjetaAlumnoChoquito)

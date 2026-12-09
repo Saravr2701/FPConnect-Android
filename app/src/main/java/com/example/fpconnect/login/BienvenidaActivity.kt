@@ -10,7 +10,7 @@ import com.example.fpconnect.R
 class BienvenidaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_bienvenida)
+        setContentView(R.layout.bienvenida)
         val btnEstudiante = findViewById<Button>(R.id.btnEstudiante)
         val btnEmpresa = findViewById<Button>(R.id.btnEmpresa)
         val btnCentro = findViewById<Button>(R.id.btnCentro)

@@ -23,7 +23,7 @@ class RegistroEmpresaActivity : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_registro_empresa)
+        setContentView(R.layout.registro_empresa)
         val spSector = findViewById<Spinner>(R.id.spSectorEmpresa)
         val sectores = arrayOf(
             "Selecciona un sector profesional",

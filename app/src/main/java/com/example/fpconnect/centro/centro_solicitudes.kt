@@ -11,7 +11,7 @@ import com.example.fpconnect.R
 class centro_solicitudes : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_solicitudes_centro)
+        setContentView(R.layout.centro_solicitudes)
         val btnSolicitud1 =findViewById<Button>(R.id.btnSolicitud1Centro)
         val btnSolicitud2= findViewById<Button>(R.id.btnSolicitud2Centro)
         val btnAlumnos=findViewById<ImageButton>(R.id.btnAlumnos)
