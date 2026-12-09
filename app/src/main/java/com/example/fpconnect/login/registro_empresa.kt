@@ -96,7 +96,7 @@ class registro_empresa : AppCompatActivity() {
             } else if (!cbTerminos.isChecked) {
                 Toast.makeText(
                     this,
-                    "Debes aceptar los términos y condiciones",
+                    "Debes aceptar los permisos web",
                     Toast.LENGTH_SHORT
                 ).show()
             } else {

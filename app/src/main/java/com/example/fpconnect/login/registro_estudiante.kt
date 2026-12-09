@@ -75,7 +75,7 @@ class registro_estudiante : AppCompatActivity() {
             } else if (contrasena != confirmar) {
                 etConfirmar.error = "Las contraseñas no coinciden"
             } else if (!cbTerminos.isChecked) {
-                Toast.makeText(this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT)
+                Toast.makeText(this, "Debes aceptar los permisos web", Toast.LENGTH_SHORT)
                     .show()
             } else {
                 Toast.makeText(

@@ -108,7 +108,7 @@ class registro_centro : AppCompatActivity() {
                 etConfirmar.error = "Las contraseñas no coinciden"
             } else if (!cbTerminos.isChecked) {
                 Toast.makeText(
-                    this, "Debes aceptar los términos y condiciones", Toast.LENGTH_SHORT
+                    this, "Debes aceptar los permisos web", Toast.LENGTH_SHORT
                 ).show()
             } else {
                 // Convertir los ciclos a los códigos de PostgreSQL
