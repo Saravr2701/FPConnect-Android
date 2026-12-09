@@ -105,6 +105,7 @@ class login_empresa : AppCompatActivity() {
                                 apply()
                             }
 
+
                             Toast.makeText(
                                 this,
                                 "¡Bienvenido!",
@@ -116,6 +117,7 @@ class login_empresa : AppCompatActivity() {
                             )
                             startActivity(intent)
                             finish()
+
 
                         } else {
                             Toast.makeText(
