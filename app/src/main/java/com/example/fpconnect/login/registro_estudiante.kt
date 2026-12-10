@@ -20,12 +20,123 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import android.app.AlertDialog
+import org.json.JSONArray
 
 class registro_estudiante : AppCompatActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.registro_estudiante)
+
+        val btnHabilidades = findViewById<Button>(
+            R.id.btnSeleccionarHabilidades
+        )
+        val txtHabilidades = findViewById<TextView>(
+            R.id.txtHabilidadesSeleccionadas
+        )
+        val etDescripcion = findViewById<EditText>(
+            R.id.etDescripcionEstudiante
+        )
+
+        val habilidadesSeleccionadas = mutableSetOf<Long>()
+        btnHabilidades.setOnClickListener {
+            btnHabilidades.isEnabled = false
+            executor.execute {
+                var conexion: HttpURLConnection? = null
+                try {
+                    val url = URL("${ApiConfig.BASE_URL}/api/habilidades")
+                    conexion = url.openConnection() as HttpURLConnection
+                    conexion.requestMethod = "GET"
+                    conexion.connectTimeout = 10000
+                    conexion.readTimeout = 10000
+                    if (conexion.responseCode != 200) {
+                        throw Exception("No se pudieron cargar las habilidades")
+                    }
+                    val respuesta = conexion.inputStream
+                        .bufferedReader()
+                        .use { it.readText() }
+                    val datos = JSONArray(respuesta)
+                    val habilidades = mutableListOf<Pair<Long, String>>()
+                    for (i in 0 until datos.length()) {
+                        val objeto = datos.getJSONObject(i)
+                        habilidades.add(
+                            Pair(
+                                objeto.getLong("idHabilidad"),
+                                objeto.getString("nombre")
+                            )
+                        )
+                    }
+                    runOnUiThread {
+                        btnHabilidades.isEnabled = true
+                        // conservar only exits
+                        habilidadesSeleccionadas.retainAll(
+                            habilidades.map { it.first }.toSet()
+                        )
+                        if (habilidades.isEmpty()) {
+                            Toast.makeText(
+                                this,
+                                "No hay habilidades disponibles",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            val nombres = habilidades
+                                .map { it.second }
+                                .toTypedArray()
+                            val marcadas = BooleanArray(habilidades.size) {
+                                habilidadesSeleccionadas.contains(
+                                    habilidades[it].first
+                                )
+                            }
+                            AlertDialog.Builder(this)
+                                .setTitle("Selecciona tus habilidades")
+                                .setMultiChoiceItems(
+                                    nombres,
+                                    marcadas
+                                ) { _, posicion, marcado ->
+                                    marcadas[posicion] = marcado
+                                }
+                                .setPositiveButton("Aceptar") { _, _ ->
+                                    habilidadesSeleccionadas.clear()
+                                    for (i in habilidades.indices) {
+                                        if (marcadas[i]) {
+                                            habilidadesSeleccionadas.add(
+                                                habilidades[i].first
+                                            )
+                                        }
+                                    }
+                                    val elegidas = habilidades
+                                        .filter {
+                                            habilidadesSeleccionadas.contains(it.first)
+                                        }
+                                        .map { it.second }
+                                    txtHabilidades.text =
+                                        if (elegidas.isEmpty()) {
+                                            "Ninguna habilidad seleccionada"
+                                        } else {
+                                            elegidas.joinToString(", ")
+                                        }
+                                }
+                                .setNegativeButton("Cancelar", null)
+                                .show()
+                        }
+                    }
+
+                } catch (e: Exception) {
+                    Log.e("HABILIDADES", "Error al cargar", e)
+                    runOnUiThread {
+                        btnHabilidades.isEnabled = true
+                        Toast.makeText(
+                            this,
+                            "Error al obtener habilidades: ${e.localizedMessage}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                } finally {
+                    conexion?.disconnect()
+                }
+            }
+        }
         val spCiclo = findViewById<Spinner>(R.id.spCicloEstudiante)
         val ciclos = arrayOf(
             "Selecciona tu ciclo formativo",
@@ -107,7 +218,6 @@ class registro_estudiante : AppCompatActivity() {
                     9 -> "PROYECTOS_EDIFICACION"
                     else -> "OTRO"
                 }
-
                 val datos = JSONObject().apply {
                     put("nombre", nombre)
                     put("apellidos", apellidos)
@@ -116,6 +226,9 @@ class registro_estudiante : AppCompatActivity() {
                     put("email", correo)
                     put("contrasena", contrasena)
                     put("aceptaTerminos", cbTerminos.isChecked)
+                    put("descripcion", etDescripcion.text.toString().trim())
+                    put("habilidades", JSONArray(habilidadesSeleccionadas.toList()))
+
                 }
 
                 btnRegistro.isEnabled = false
@@ -125,7 +238,6 @@ class registro_estudiante : AppCompatActivity() {
                         val url = URL(
                             "${ApiConfig.BASE_URL}/api/auth/registro/estudiante"
                         )
-
                         conexion = url.openConnection() as HttpURLConnection
                         conexion.requestMethod = "POST"
                         conexion.connectTimeout = 10000
@@ -161,7 +273,6 @@ class registro_estudiante : AppCompatActivity() {
                         } catch (e: Exception) {
                             JSONObject()
                         }
-
                         val sesion = if (codigoRespuesta in 200..299) {
                             try {
                                 iniciarSesionAutomaticamente(correo, contrasena)
@@ -172,15 +283,11 @@ class registro_estudiante : AppCompatActivity() {
                         } else {
                             null
                         }
-
                         runOnUiThread {
                             btnRegistro.isEnabled = true
-
                             if (codigoRespuesta in 200..299) {
-
                                 val idUsuario = sesion?.optLong("idUsuario", -1L) ?: -1L
                                 val token = sesion?.optString("token").orEmpty()
-
                                 if (idUsuario > 0 && token.isNotBlank()) {
                                     SesionUsuario.guardar(
                                         this,
@@ -188,7 +295,6 @@ class registro_estudiante : AppCompatActivity() {
                                         "ESTUDIANTE",
                                         token
                                     )
-
                                     Toast.makeText(
                                         this,
                                         "¡Registro completado correctamente!",

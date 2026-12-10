@@ -56,11 +56,44 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="¿Cuáles son tus habilidades?"
+            android:textSize="16sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="8dp"/>
+        <Button
+            android:id="@+id/btnSeleccionarHabilidades"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Seleccionar habilidades"
+            android:textAllCaps="false"
+            android:backgroundTint="#5AA1DC"
+            android:layout_marginBottom="8dp"/>
+        <TextView
+            android:id="@+id/txtHabilidadesSeleccionadas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ninguna habilidad seleccionada"
+            android:textSize="14sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="20dp"/>
+        <EditText
+            android:id="@+id/etDescripcionEstudiante"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:hint="Cuéntanos algo sobre ti..."
+            android:inputType="textMultiLine|textCapSentences"
+            android:gravity="top|start"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- mi line divisoria jeje -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="¿Qué estás estudiando?"
             android:textSize="16sp"
             android:textColor="#555555"
             android:layout_marginBottom="8dp"/>
-        <!--El spinne e una list of despegale-->
         <Spinner
             android:id="@+id/spCicloEstudiante"
             android:layout_width="match_parent"
@@ -116,3 +149,4 @@
             android:textColor="#167BB5"/>
     </LinearLayout>
 </ScrollView>
+
