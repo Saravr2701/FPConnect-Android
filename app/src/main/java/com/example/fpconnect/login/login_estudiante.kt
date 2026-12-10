@@ -109,6 +109,22 @@ class login_estudiante : AppCompatActivity() {
                                 tipoCuenta,
                                 token
                             )
+
+                            Log.d("LOGIN_ESTUDIANTE", "Sesión guardada. ID: $idUsuario")
+
+                            val intent = Intent(
+                                this@login_estudiante,
+                                estudiante_inicio::class.java
+                            )
+
+                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+                            startActivity(intent)
+
+                            Log.d("LOGIN_ESTUDIANTE", "Abriendo pantalla de inicio")
+
+                            finish()
+
                         } else {
                             Toast.makeText(
                                 this,

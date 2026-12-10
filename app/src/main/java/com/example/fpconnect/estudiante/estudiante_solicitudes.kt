@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.fpconnect.R
+import com.example.fpconnect.SesionUsuario
 import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
@@ -38,7 +39,13 @@ class estudiante_solicitudes : AppCompatActivity() {
 
         val contenedor = findViewById<LinearLayout>(R.id.contenedorSolicitudes)
         // ID temporal para probar la conexión
-        val idUsuario = 2L
+        val idUsuario = SesionUsuario.obtenerId(this)
+
+        if (idUsuario <= 0L || SesionUsuario.obtenerToken(this).isNullOrBlank()){
+            Toast.makeText(this, "Debes iniciar sesión", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
 
         Thread {
             try {
