@@ -3,6 +3,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.*
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import org.json.JSONObject
+import java.net.URL
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
@@ -13,6 +17,68 @@ import com.example.fpconnect.R
 class EmpresaCandidaturas : AppCompatActivity() {
     private var filtro = "Todas"
     private var idOferta = -1
+
+    private fun cargarCandidaturas() {
+        Thread {
+            try {
+                val url = URL(
+                    "http://127.0.0.1:8081/api/empresas/3/candidaturas"
+                )
+
+                val conexion = url.openConnection() as HttpURLConnection
+
+                try {
+                    conexion.requestMethod = "GET"
+                    conexion.connectTimeout = 5000
+                    conexion.readTimeout = 5000
+
+                    if (conexion.responseCode != 200) {
+                        throw Exception("Error HTTP: ${conexion.responseCode}")
+                    }
+
+                    val respuesta = conexion.inputStream
+                        .bufferedReader(Charsets.UTF_8)
+                        .use { it.readText() }
+
+                    val datos = JSONArray(respuesta)
+                    val nuevasCandidaturas =
+                        mutableListOf<EmpresaInicio.Companion.Candidatura>()
+
+                    for (i in 0 until datos.length()) {
+                        val objeto = datos.getJSONObject(i)
+
+                        nuevasCandidaturas.add(
+                            EmpresaInicio.Companion.Candidatura(
+                                objeto.getInt("idSolicitud"),
+                                objeto.getInt("idOferta"),
+                                objeto.getString("alumno"),
+                                objeto.getString("ciclo"),
+                                objeto.getString("estado")
+                            )
+                        )
+                    }
+
+                    runOnUiThread {
+                        EmpresaInicio.candidaturas.clear()
+                        EmpresaInicio.candidaturas.addAll(nuevasCandidaturas)
+                        mostrarCandidaturas()
+                    }
+
+                } finally {
+                    conexion.disconnect()
+                }
+
+            } catch (e: Exception) {
+                runOnUiThread {
+                    Toast.makeText(
+                        this,
+                        "Error al cargar candidaturas: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }.start()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +102,8 @@ class EmpresaCandidaturas : AppCompatActivity() {
                 it.id == idOferta
             }?.titulo ?: "Todas las ofertas"
 
+
+
         // Filtros
         findViewById<Button>(R.id.btnTodas).setOnClickListener { filtro = "Todas"
             mostrarCandidaturas()
@@ -49,7 +117,7 @@ class EmpresaCandidaturas : AppCompatActivity() {
 
         // Barra inferior
         findViewById<ImageView>(R.id.imgEmpresaCandidaturas)
-            .setColorFilter(getColor(R.color.fondo_botones))
+            ?.setColorFilter(getColor(R.color.fondo_botones))
         findViewById<View>(R.id.navEmpresaInicio).setOnClickListener {
             val intent = Intent(this, EmpresaInicio::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -60,10 +128,72 @@ class EmpresaCandidaturas : AppCompatActivity() {
             startActivity(Intent(this, EmpresaPublicar::class.java))
             finish()
         }
-        mostrarCandidaturas()
+        cargarCandidaturas()
     }
 
+    private fun resolverCandidatura(idSolicitud: Int, resultado: String) {
+        Thread {
+            try {
+                val url = URL(
+                    "http://127.0.0.1:8081/api/empresas/3/candidaturas/$idSolicitud/resultado"
+                )
 
+                val conexion = url.openConnection() as HttpURLConnection
+
+                try {
+                    conexion.requestMethod = "PATCH"
+                    conexion.connectTimeout = 5000
+                    conexion.readTimeout = 5000
+
+                    conexion.setRequestProperty(
+                        "Content-Type",
+                        "application/json; charset=UTF-8"
+                    )
+
+                    conexion.doOutput = true
+
+                    val datos = JSONObject()
+                    datos.put("resultado", resultado)
+
+                    conexion.outputStream.use {
+                        it.write(datos.toString().toByteArray(Charsets.UTF_8))
+                    }
+
+                    val codigo = conexion.responseCode
+
+                    if (codigo in 200..299) {
+                        runOnUiThread {
+                            Toast.makeText(
+                                this,
+                                "Candidatura actualizada correctamente",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            cargarCandidaturas()
+                        }
+                    } else {
+                        val error = conexion.errorStream
+                            ?.bufferedReader(Charsets.UTF_8)
+                            ?.use { it.readText() }
+
+                        throw Exception(error ?: "Error HTTP: $codigo")
+                    }
+
+                } finally {
+                    conexion.disconnect()
+                }
+
+            } catch (e: Exception) {
+                runOnUiThread {
+                    Toast.makeText(
+                        this,
+                        "Error: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }.start()
+    }
     private fun mostrarCandidaturas() {
         val lista = findViewById<LinearLayout>(R.id.listaCandidaturasEmpresa)
 
@@ -153,36 +283,26 @@ class EmpresaCandidaturas : AppCompatActivity() {
             tarjeta.addView(boton)
 
             boton.setOnClickListener {
+
                 val dialogo = AlertDialog.Builder(this)
                     .setTitle(c.alumno)
                     .setMessage(
                         "Ciclo: ${c.ciclo}\nEstado: ${c.estado}"
                     )
                     .setNeutralButton("Cerrar", null)
+
                 if (c.estado == "Pendiente" &&
                     oferta?.estado == "Activa") {
+
                     dialogo.setPositiveButton("Aceptar") { _, _ ->
-                        val aceptadas = EmpresaInicio.candidaturas.count {
-                            it.idOferta == c.idOferta &&
-                                    it.estado == "Aceptada"
-                        }
-                        if (aceptadas < oferta.plazas) {
-                            c.estado = "Aceptada"
-                            mostrarCandidaturas()
-                        } else {
-                            Toast.makeText(
-                                this,
-                                "No quedan plazas disponibles",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
+                        resolverCandidatura(c.idSolicitud, "ACEPTADA")
                     }
 
                     dialogo.setNegativeButton("Rechazar") { _, _ ->
-                        c.estado = "Rechazada"
-                        mostrarCandidaturas()
+                        resolverCandidatura(c.idSolicitud, "RECHAZADA")
                     }
                 }
+
                 dialogo.show()
             }
         }

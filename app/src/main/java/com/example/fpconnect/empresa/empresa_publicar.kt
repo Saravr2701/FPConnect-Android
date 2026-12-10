@@ -123,7 +123,7 @@ class EmpresaPublicar : AppCompatActivity() {
             try {
 
                 val direccion =
-                    "http://127.0.0.1:8081/api/empresas/1/ofertas"
+                    "http://127.0.0.1:8081/api/empresa/3/ofertas"
 
                 val url = if (id == -1) {
                     URL(direccion)

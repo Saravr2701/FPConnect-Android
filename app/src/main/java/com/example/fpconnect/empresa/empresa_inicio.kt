@@ -19,7 +19,7 @@ import java.net.URL
 class EmpresaInicio : AppCompatActivity() {
 
     private val direccion =
-        "http://127.0.0.1:8081/api/empresas/1/ofertas"
+        "http://127.0.0.1:8081/api/empresas/3/ofertas"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -91,7 +91,7 @@ class EmpresaInicio : AppCompatActivity() {
 
                         nuevasOfertas.add(
                             Oferta(
-                                objeto.getInt("id_oferta"),
+                                objeto.getInt("id"),
                                 objeto.getString("titulo"),
                                 objeto.getString("ciclo"),
                                 objeto.getString("ubicacion"),
@@ -220,19 +220,17 @@ class EmpresaInicio : AppCompatActivity() {
             startActivity(intent)
         }
 
-        if (oferta.estado == "Pendiente") {
+        if (oferta.estado == "Finalizada") {
 
             crearBoton(contenido, "Activar oferta") {
                 ventana.dismiss()
-                cambiarEstado(oferta.id, "Activa")
-            }
+                cambiarEstado(oferta.id, "ACTIVA")            }
 
         } else if (oferta.estado == "Activa") {
 
             crearBoton(contenido, "Finalizar oferta") {
                 ventana.dismiss()
-                cambiarEstado(oferta.id, "Finalizada")
-            }
+                cambiarEstado(oferta.id, "CERRADA")            }
         }
 
         crearBoton(contenido, "Eliminar oferta") {
@@ -407,6 +405,7 @@ class EmpresaInicio : AppCompatActivity() {
         )
 
         data class Candidatura(
+            val idSolicitud: Int,
             val idOferta: Int,
             val alumno: String,
             val ciclo: String,

@@ -128,5 +128,5 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/fondo_azul_claro" />
-    <include layout="@layout/barra_inferior_alumno" />
+    <include layout="@layout/barra_inferior_empresa" />
 </LinearLayout>
