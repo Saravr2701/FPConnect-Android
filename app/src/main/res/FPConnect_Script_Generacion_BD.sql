@@ -334,6 +334,10 @@ BEGIN
 END;
 $$;
 
+ALTER TABLE fpconnect.usuario
+ADD COLUMN IF NOT EXISTS acepta_terminos BOOLEAN NOT NULL DEFAULT FALSE,
+ADD COLUMN IF NOT EXISTS fecha_aceptacion_terminos TIMESTAMPTZ;
+
 DROP TRIGGER IF EXISTS trg_02_crear_practica ON solicitud;
 CREATE TRIGGER trg_02_crear_practica
 AFTER INSERT OR UPDATE OF estado_actual, resultado ON solicitud
