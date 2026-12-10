@@ -12,6 +12,7 @@ import com.example.fpconnect.ApiConfig
 import com.example.fpconnect.R
 import com.example.fpconnect.estudiante.estudiante_inicio
 import org.json.JSONObject
+import com.example.fpconnect.SesionUsuario
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -34,6 +35,7 @@ class login_estudiante : AppCompatActivity() {
             finish()
         }
         btnLogin.setOnClickListener {
+            Log.d("LOGIN_ESTUDIANTE", "Se ha pulsado el botón")
             val email = etCorreo.text.toString().trim()
             val contrasena = etContrasena.text.toString()
 
@@ -47,7 +49,6 @@ class login_estudiante : AppCompatActivity() {
                 return@setOnClickListener
             }
             btnLogin.isEnabled = false
-            // Connect api
             executor.execute {
                 var conexion: HttpURLConnection? = null
                 try {
@@ -69,7 +70,6 @@ class login_estudiante : AppCompatActivity() {
                     conexion.outputStream.use {
                         it.write(datos.toString().toByteArray(Charsets.UTF_8))
                     }
-                    // Recived anwser
                     val codigo = conexion.responseCode
                     val respuestaTexto = if (codigo in 200..299) {
                         conexion.inputStream.bufferedReader().use {
@@ -80,6 +80,8 @@ class login_estudiante : AppCompatActivity() {
                             it.readText()
                         } ?: ""
                     }
+                    Log.d("LOGIN_ESTUDIANTE", "Código HTTP: $codigo")
+                    Log.d("LOGIN_ESTUDIANTE", "Respuesta: $respuestaTexto")
                     val respuesta = try {
                         JSONObject(respuestaTexto)
                     } catch (e: Exception) {
@@ -89,7 +91,10 @@ class login_estudiante : AppCompatActivity() {
                         btnLogin.isEnabled = true
                         if (codigo == 200) {
                             val idUsuario = respuesta.optLong("idUsuario", -1)
-                            if (idUsuario <= 0) {
+                            val tipoCuenta = respuesta.optString("tipoCuenta", "ESTUDIANTE")
+                            val token = respuesta.optString("token", "")
+
+                            if (idUsuario <= 0 || token.isBlank()) {
                                 Toast.makeText(
                                     this,
                                     "Respuesta de inicio de sesión no válida",
@@ -97,27 +102,13 @@ class login_estudiante : AppCompatActivity() {
                                 ).show()
                                 return@runOnUiThread
                             }
-                            // save sesion
-                            getSharedPreferences(
-                                "FPConnectSesion",
-                                MODE_PRIVATE
-                            ).edit().apply {
-                                putLong("idUsuario", idUsuario)
-                                putString("tipoCuenta", "ESTUDIANTE")
-                                putString("email", email)
-                                apply()
-                            }
-                            Toast.makeText(
+
+                            SesionUsuario.guardar(
                                 this,
-                                "¡Bienvenido!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            val intent = Intent(
-                                this,
-                                estudiante_inicio::class.java
+                                idUsuario,
+                                tipoCuenta,
+                                token
                             )
-                            startActivity(intent)
-                            finish()
                         } else {
                             Toast.makeText(
                                 this,

@@ -423,6 +423,10 @@ JOIN usuario u
 WHERE LOWER(u.email) = LOWER('estudiante.demo@fpconnect.test')
 ORDER BY h.nombre;
 
+UPDATE fpconnect.usuario
+SET contrasena_hash = '$2a$10$MWJBKQWlynCz3/gsvJoMBOuliZ1ddIJeW9oDp8Dne5L1jks0PSVCq'
+WHERE email = 'estudiante.demo@fpconnect.test';
+
 SELECT
     e.nombre,
     e.apellido1,
