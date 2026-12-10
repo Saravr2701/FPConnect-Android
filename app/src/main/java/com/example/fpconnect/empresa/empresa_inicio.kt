@@ -3,6 +3,7 @@ package com.example.fpconnect.empresa
 
 import android.content.Intent
 import android.os.Bundle
+import com.example.fpconnect.ApiConfig
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -18,13 +19,32 @@ import java.net.URL
 
 class EmpresaInicio : AppCompatActivity() {
 
-    private val direccion =
-        "http://127.0.0.1:8081/api/empresas/3/ofertas"
+    private var idEmpresa: Long = -1L
+    private lateinit var direccion: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.empresa_inicio)
+// Recuperar el ID de la empresa que ha iniciado sesión
+        idEmpresa = getSharedPreferences(
+            "FPConnectSesion",
+            MODE_PRIVATE
+        ).getLong("idUsuario", -1L)
 
+// Comprobar que existe una sesión
+        if (idEmpresa <= 0L) {
+            Toast.makeText(
+                this,
+                "Debes iniciar sesión",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            finish()
+            return
+        }
+
+// Construir la dirección de la API
+        direccion = "${ApiConfig.BASE_URL}/api/empresas/$idEmpresa/ofertas"
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.raizEmpresa)
         ) { v, insets ->
