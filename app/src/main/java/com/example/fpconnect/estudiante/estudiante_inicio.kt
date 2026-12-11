@@ -5,10 +5,11 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.fpconnect.ApiConfig
@@ -20,11 +21,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 class estudiante_inicio : AppCompatActivity() {
-
-    private fun inscribirseEnOferta(
-        idOferta: Long,
-        boton: Button
-    ) {
+    private lateinit var adaptadorOfertas: OfertaAdapter
+    private fun inscribirseEnOferta(idOferta: Long) {
         val idUsuario = SesionUsuario.obtenerId(this)
         val token = SesionUsuario.obtenerToken(this)
 
@@ -37,7 +35,7 @@ class estudiante_inicio : AppCompatActivity() {
             return
         }
 
-        boton.isEnabled = false
+        adaptadorOfertas.actualizarEstado(idOferta, true)
 
         Thread {
             var conexion: HttpURLConnection? = null
@@ -89,7 +87,7 @@ class estudiante_inicio : AppCompatActivity() {
 
                 runOnUiThread {
                     if (codigo == 201) {
-                        boton.text = "Inscrito"
+                        adaptadorOfertas.actualizarEstado(idOferta, false, true)
 
                         val dialogo = AlertDialog.Builder(this)
                             .setTitle("Inscripción realizada")
@@ -114,7 +112,7 @@ class estudiante_inicio : AppCompatActivity() {
                             getColor(R.color.texto_azul_oscuro)
                         )
                     } else {
-                        boton.isEnabled = true
+                        adaptadorOfertas.actualizarEstado(idOferta, false)
 
                         val mensaje = try {
                             JSONObject(respuestaTexto).optString(
@@ -141,7 +139,7 @@ class estudiante_inicio : AppCompatActivity() {
 
             } catch (e: Exception) {
                 runOnUiThread {
-                    boton.isEnabled = true
+                    adaptadorOfertas.actualizarEstado(idOferta, false)
 
                     Toast.makeText(
                         this,
@@ -172,54 +170,64 @@ class estudiante_inicio : AppCompatActivity() {
             startActivity(intent)
         }
 
-        val contenedor = findViewById<LinearLayout>(R.id.contenedorOfertas)
+        val recyclerOfertas = findViewById<RecyclerView>(R.id.recyclerOfertas)
+
+        val listaOfertas = mutableListOf<OfertaEstudiante>()
+
+        adaptadorOfertas = OfertaAdapter(listaOfertas) { idOferta -> inscribirseEnOferta(idOferta) }
+
+        recyclerOfertas.layoutManager = LinearLayoutManager(this)
+        recyclerOfertas.adapter = adaptadorOfertas
 
         Thread {
+            var conexion: HttpURLConnection? = null
+
             try {
-                val url = URL("http://127.0.0.1:8081/api/ofertas")
-                val conexion = url.openConnection() as HttpURLConnection
+                val url = URL("${ApiConfig.BASE_URL}/api/ofertas")
+
+                conexion = url.openConnection() as HttpURLConnection
                 conexion.connectTimeout = 5000
                 conexion.readTimeout = 5000
 
-                val respuesta = conexion.inputStream.bufferedReader().use { it.readText() }
-
-                conexion.disconnect()
+                val respuesta = conexion.inputStream
+                    .bufferedReader().use { it.readText() }
 
                 val ofertas = JSONArray(respuesta)
+                val nuevasOfertas = mutableListOf<OfertaEstudiante>()
+
+                for (i in 0 until ofertas.length()) {
+
+                    val oferta = ofertas.getJSONObject(i)
+
+                    nuevasOfertas.add(
+                        OfertaEstudiante(
+                            oferta.getLong("idOferta"),
+                            oferta.getString("empresa"),
+                            oferta.getString("puesto"),
+                            oferta.getString("descripcion")
+                        )
+                    )
+                }
 
                 runOnUiThread {
-                    for (i in 0 until ofertas.length()) {
-                        val oferta = ofertas.getJSONObject(i)
-
-                        val tarjeta = layoutInflater.inflate(R.layout.tarjeta_oferta, contenedor, false)
-
-                        val nombreEmpresa = tarjeta.findViewById<TextView>(R.id.nombreEmpresa)
-                        val nombrePuesto = tarjeta.findViewById<TextView>(R.id.nombrePuesto)
-                        val descripcionPuesto = tarjeta.findViewById<TextView>(R.id.descripcionPuesto)
-
-                        nombreEmpresa.text = oferta.getString("empresa")
-                        nombrePuesto.text = oferta.getString("puesto")
-                        descripcionPuesto.text = oferta.getString("descripcion")
-
-                        val btnInscribirse = tarjeta.findViewById<Button>(R.id.btnInscribirse)
-
-                        val idOferta = oferta.getLong("idOferta")
-
-                        btnInscribirse.setOnClickListener {
-                            inscribirseEnOferta(idOferta, btnInscribirse)
-                        }
-
-                        contenedor.addView(tarjeta)
-                    }
+                    listaOfertas.clear()
+                    listaOfertas.addAll(nuevasOfertas)
+                    adaptadorOfertas.notifyDataSetChanged()
                 }
+
             } catch (e: Exception) {
-            runOnUiThread {
-                val mensaje = TextView(this)
-                mensaje.text = "ERROR: ${e.message}"
-                mensaje.textSize = 18f
-                contenedor.addView(mensaje)
+                runOnUiThread {
+                    Toast.makeText(
+                        this,
+                        "Error: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+
+            } finally {
+                conexion?.disconnect()
             }
-        }
+
         }.start()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.inicio)) { v, insets ->
