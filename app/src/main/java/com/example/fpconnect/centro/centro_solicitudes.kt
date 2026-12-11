@@ -14,6 +14,8 @@ import com.example.fpconnect.R
 import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class centro_solicitudes : AppCompatActivity() {
     private lateinit var contenedor: LinearLayout
@@ -21,6 +23,19 @@ class centro_solicitudes : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.centro_solicitudes)
+        ViewCompat.setOnApplyWindowInsetsListener(
+            findViewById(R.id.raizSolicitudesCentro)
+        ) { v, insets -> val barras = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(
+                barras.left,
+                barras.top,
+                barras.right,
+                barras.bottom
+            )
+            insets
+        }
         contenedor = findViewById(
             R.id.contenedorSolicitudesCentro
         )
