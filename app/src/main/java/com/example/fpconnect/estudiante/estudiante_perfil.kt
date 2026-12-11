@@ -9,6 +9,7 @@ import android.widget.TextView
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import com.google.android.flexbox.FlexboxLayout
 import com.example.fpconnect.SesionUsuario
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -31,7 +32,7 @@ class estudiante_perfil : AppCompatActivity() {
         estudios.text = "..."
         descripcion.text = "..."
 
-        val contenedor = findViewById<GridLayout>(R.id.habilidades)
+        val contenedor = findViewById<FlexboxLayout>(R.id.habilidades)
         val tituloHab = findViewById<TextView>(R.id.tituloHab)
 
         tituloHab.visibility = View.GONE
@@ -89,7 +90,7 @@ class estudiante_perfil : AppCompatActivity() {
 
                     val habilidades = perfil.getJSONArray("habilidades")
 
-                    val contenedor = findViewById<GridLayout>(R.id.habilidades)
+                    val contenedor = findViewById<FlexboxLayout>(R.id.habilidades)
                     val tituloHab = findViewById<TextView>(R.id.tituloHab)
 
                     contenedor.removeAllViews()

@@ -44,7 +44,6 @@
             android:textSize="30sp"
             android:textStyle="bold"
             android:textColor="@color/texto_azul_oscuro" />
-
     </LinearLayout>
 
     <TextView
@@ -102,10 +101,14 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
-        <GridLayout
+        <com.google.android.flexbox.FlexboxLayout
             android:id="@+id/habilidades"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="4" />
+            android:layout_marginTop="12dp"
+            app:flexWrap="wrap"
+            app:flexDirection="row"
+            app:justifyContent="flex_start"
+            app:alignItems="flex_start" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
