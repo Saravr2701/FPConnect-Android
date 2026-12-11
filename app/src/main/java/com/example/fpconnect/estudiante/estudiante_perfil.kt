@@ -3,13 +3,15 @@ package com.example.fpconnect.estudiante
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.GridLayout
 import android.widget.ImageButton
 import android.widget.TextView
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import com.google.android.flexbox.FlexboxLayout
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import android.content.res.ColorStateList
+import android.graphics.Color
 import com.example.fpconnect.SesionUsuario
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -32,7 +34,7 @@ class estudiante_perfil : AppCompatActivity() {
         estudios.text = "..."
         descripcion.text = "..."
 
-        val contenedor = findViewById<FlexboxLayout>(R.id.habilidades)
+        val contenedor = findViewById<ChipGroup>(R.id.habilidades)
         val tituloHab = findViewById<TextView>(R.id.tituloHab)
 
         tituloHab.visibility = View.GONE
@@ -79,18 +81,15 @@ class estudiante_perfil : AppCompatActivity() {
                 val perfil = JSONObject(respuesta)
 
                 runOnUiThread {
-                    findViewById<TextView>(R.id.nombre).text =
-                        perfil.getString("nombre")
+                    findViewById<TextView>(R.id.nombre).text = perfil.getString("nombre")
 
-                    findViewById<TextView>(R.id.estudios).text =
-                        perfil.getString("estudios")
+                    findViewById<TextView>(R.id.estudios).text = perfil.getString("estudios")
 
-                    findViewById<TextView>(R.id.descripcion).text =
-                        perfil.getString("descripcion")
+                    findViewById<TextView>(R.id.descripcion).text = perfil.getString("descripcion")
 
                     val habilidades = perfil.getJSONArray("habilidades")
 
-                    val contenedor = findViewById<FlexboxLayout>(R.id.habilidades)
+                    val contenedor = findViewById<ChipGroup>(R.id.habilidades)
                     val tituloHab = findViewById<TextView>(R.id.tituloHab)
 
                     contenedor.removeAllViews()
@@ -102,16 +101,25 @@ class estudiante_perfil : AppCompatActivity() {
                         tituloHab.visibility = View.VISIBLE
                         contenedor.visibility = View.VISIBLE
 
+
                         for (i in 0 until habilidades.length()) {
+
                             val habilidad = habilidades.getString(i)
 
-                            val tarjeta = layoutInflater.inflate(
-                                R.layout.tarjeta_habilidad,
-                                contenedor,
-                                false
-                            ) as TextView
+                            val tarjeta = Chip(this@estudiante_perfil).apply {
+                                text = habilidad
+                                isCheckable = false
+                                isClickable = false
 
-                            tarjeta.text = habilidad
+                                chipBackgroundColor = ColorStateList.valueOf(getColor(R.color.white))
+
+                                chipStrokeColor = ColorStateList.valueOf(Color.parseColor("#D6D6D6"))
+
+                                chipStrokeWidth = resources.displayMetrics.density
+
+                                setTextColor(getColor(R.color.texto_azul_oscuro))
+                                textSize = 14f
+                            }
                             contenedor.addView(tarjeta)
                         }
                     }

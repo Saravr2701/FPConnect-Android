@@ -306,3 +306,8 @@ UNION ALL SELECT 'historial_solicitud', COUNT(*) FROM historial_solicitud
 UNION ALL SELECT 'practica', COUNT(*) FROM practica
 UNION ALL SELECT 'actividad_seguimiento', COUNT(*) FROM actividad_seguimiento
 ORDER BY tabla;
+
+ALTER TABLE fpconnect.usuario
+ADD COLUMN IF NOT EXISTS acepta_terminos BOOLEAN NOT NULL DEFAULT FALSE,
+ADD COLUMN IF NOT EXISTS fecha_aceptacion_terminos TIMESTAMPTZ;
+

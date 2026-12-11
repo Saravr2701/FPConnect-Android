@@ -101,14 +101,13 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
-        <com.google.android.flexbox.FlexboxLayout
+        <com.google.android.material.chip.ChipGroup
             android:id="@+id/habilidades"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:flexWrap="wrap"
-            app:flexDirection="row"
-            app:justifyContent="flex_start"
-            app:alignItems="flex_start" />
+            android:layout_marginTop="5dp"
+            app:singleLine="false"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="5dp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
