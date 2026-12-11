@@ -42,6 +42,7 @@ class login_centro : AppCompatActivity() {
                     "Introduce el correo y la contraseña",
                     Toast.LENGTH_SHORT
                 ).show()
+
                 return@setOnClickListener
             }
             btnLogin.isEnabled = false
@@ -81,7 +82,8 @@ class login_centro : AppCompatActivity() {
                         btnLogin.isEnabled = true
                         if (codigo == 200) {
                             val idUsuario = respuesta.optLong("idUsuario", -1)
-                            if (idUsuario <= 0) {
+                            val token = respuesta.optString("token", "")
+                            if (idUsuario <= 0 || token.isBlank()) {
                                 Toast.makeText(
                                     this,
                                     "Respuesta de inicio de sesión no válida",
@@ -97,6 +99,10 @@ class login_centro : AppCompatActivity() {
                                 putLong("idUsuario", idUsuario)
                                 putString("tipoCuenta", "CENTRO_EDUCATIVO")
                                 putString("email", email)
+
+                                // NUEVO: guardar el token de sesión
+                                putString("token", token)
+
                                 apply()
                             }
                             Toast.makeText(
@@ -104,13 +110,13 @@ class login_centro : AppCompatActivity() {
                                 "¡Bienvenido!",
                                 Toast.LENGTH_SHORT
                             ).show()
-
                             val intent = Intent(
                                 this,
                                 centro_alumnos::class.java
                             )
                             startActivity(intent)
                             finish()
+
                         } else {
                             Toast.makeText(
                                 this,
@@ -122,23 +128,20 @@ class login_centro : AppCompatActivity() {
                             ).show()
                         }
                     }
-
-
                 } catch (e: Exception) {
                     Log.e("LOGIN_CENTRO", "Error al conectar con la API", e)
                     runOnUiThread {
                         btnLogin.isEnabled = true
-
                         Toast.makeText(
                             this,
                             "Error: ${e.localizedMessage}",
                             Toast.LENGTH_LONG
                         ).show()
                     }
-
                 }
             }
         }
+
         txtRegistro.setOnClickListener {
             val intent = Intent(
                 this,

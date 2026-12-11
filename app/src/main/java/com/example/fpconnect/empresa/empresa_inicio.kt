@@ -78,7 +78,9 @@ class EmpresaInicio : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        cargarOfertas()
+        if (::direccion.isInitialized) {
+            cargarOfertas()
+        }
     }
 
     // Cargar ofertas desde PostgreSQL

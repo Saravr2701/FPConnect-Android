@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/fondo_tarjeta_centro"
+    android:padding="18dp"
+    android:layout_marginBottom="15dp">
+
+    <TextView
+        android:id="@+id/txtAlumnoSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:textColor="#145B7A"
+        android:layout_marginBottom="8dp"/>
+    <TextView
+        android:id="@+id/txtEstudiosSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textColor="#1684B8"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+    <TextView
+        android:id="@+id/txtEmpresaSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="#444444"
+        android:layout_marginBottom="5dp"/>
+    <TextView
+        android:id="@+id/txtPuestoSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="#444444"
+        android:layout_marginBottom="5dp"/>
+    <TextView
+        android:id="@+id/txtEstadoSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="#444444"
+        android:layout_marginBottom="5dp"/>
+    <TextView
+        android:id="@+id/txtResultadoSolicitud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp"/>
+    <Button
+        android:id="@+id/btnVerSolicitudCentro"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Ver solicitud"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:backgroundTint="#5AA1DC"/>
+</LinearLayout>

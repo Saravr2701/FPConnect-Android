@@ -1,4 +1,3 @@
-
 package com.example.fpconnect.empresa
 
 import android.content.Intent
@@ -12,13 +11,29 @@ import com.example.fpconnect.R
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import com.example.fpconnect.ApiConfig
 
 class EmpresaPublicar : AppCompatActivity() {
-
+    private var idEmpresa: Long = -1L
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.empresa_publicar)
+        // Recup id empresa
+        idEmpresa = getSharedPreferences(
+            "FPConnectSesion",
+            MODE_PRIVATE
+        ).getLong("idUsuario", -1L)
 
+        if (idEmpresa <= 0L) {
+            Toast.makeText(
+                this,
+                "Debes iniciar sesión",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            finish()
+            return
+        }
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.raizEmpresa)
         ) { v, insets ->
@@ -109,7 +124,6 @@ class EmpresaPublicar : AppCompatActivity() {
                 finish()
             }
     }
-
     // Guardar en PostgreSQL mediante la API
     private fun guardarOferta(
         id: Int,
@@ -123,7 +137,7 @@ class EmpresaPublicar : AppCompatActivity() {
             try {
 
                 val direccion =
-                    "http://127.0.0.1:8081/api/empresa/3/ofertas"
+                    "${ApiConfig.BASE_URL}/api/empresa/$idEmpresa/ofertas"
 
                 val url = if (id == -1) {
                     URL(direccion)

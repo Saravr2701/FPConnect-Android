@@ -13,16 +13,17 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.fpconnect.R
+import com.example.fpconnect.ApiConfig
 
 class EmpresaCandidaturas : AppCompatActivity() {
     private var filtro = "Todas"
     private var idOferta = -1
-
+    private var idEmpresa: Long = -1L
     private fun cargarCandidaturas() {
         Thread {
             try {
                 val url = URL(
-                    "http://127.0.0.1:8081/api/empresas/3/candidaturas"
+                    "${ApiConfig.BASE_URL}/api/empresas/$idEmpresa/candidaturas"
                 )
 
                 val conexion = url.openConnection() as HttpURLConnection
@@ -83,6 +84,22 @@ class EmpresaCandidaturas : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.empresa_candidaturas)
+        // Recu id empre
+        idEmpresa = getSharedPreferences(
+            "FPConnectSesion",
+            MODE_PRIVATE
+        ).getLong("idUsuario", -1L)
+
+        if (idEmpresa <= 0L) {
+            Toast.makeText(
+                this,
+                "Debes iniciar sesión",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            finish()
+            return
+        }
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.raizEmpresa)
         ) { v, insets ->
@@ -135,7 +152,7 @@ class EmpresaCandidaturas : AppCompatActivity() {
         Thread {
             try {
                 val url = URL(
-                    "http://127.0.0.1:8081/api/empresas/3/candidaturas/$idSolicitud/resultado"
+                    "${ApiConfig.BASE_URL}/api/empresas/$idEmpresa/candidaturas/$idSolicitud/resultado"
                 )
 
                 val conexion = url.openConnection() as HttpURLConnection
