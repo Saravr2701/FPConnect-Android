@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navCentroSolicitudes"
+        android:icon="@drawable/icono_solicitudes"
+        android:title="Solicitudes" />
+
+    <item
+        android:id="@+id/navCentroAlumnos"
+        android:icon="@drawable/icono_alumnos"
+        android:title="Alumnos" />
+</menu>

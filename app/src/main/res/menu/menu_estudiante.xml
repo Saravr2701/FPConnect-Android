@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navEstudianteInicio"
+        android:icon="@drawable/icono_inicio"
+        android:title="Inicio" />
+
+    <item
+        android:id="@+id/navEstudianteSolicitudes"
+        android:icon="@drawable/icono_solicitudes"
+        android:title="Solicitudes" />
+
+    <item
+        android:id="@+id/navEstudiantePerfil"
+        android:icon="@drawable/icono_perfil"
+        android:title="Perfil" />
+</menu>

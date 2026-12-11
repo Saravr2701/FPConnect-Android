@@ -26,21 +26,10 @@ class estudiante_solicitudes : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.estudiante_solicitudes)
 
-        val btnInicio = findViewById<ImageButton>(R.id.btnInicio)
-        val btnPerfil = findViewById<ImageButton>(R.id.btnPerfil)
-
-        btnInicio.setOnClickListener {
-            val intent = Intent(this, estudiante_inicio::class.java)
-            startActivity(intent)
-        }
-
-        btnPerfil.setOnClickListener {
-            val intent = Intent(this, estudiante_perfil::class.java)
-            startActivity(intent)
-        }
+        configurarBarraEstudiante(this, R.id.navEstudianteSolicitudes)
 
         val contenedor = findViewById<LinearLayout>(R.id.contenedorSolicitudes)
-        // ID temporal para probar la conexión
+
         val idUsuario = SesionUsuario.obtenerId(this)
 
         if (idUsuario <= 0L || SesionUsuario.obtenerToken(this).isNullOrBlank()){

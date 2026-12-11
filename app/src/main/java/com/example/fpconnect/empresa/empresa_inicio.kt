@@ -58,22 +58,7 @@ class EmpresaInicio : AppCompatActivity() {
             insets
         }
 
-        findViewById<ImageView>(R.id.imgEmpresaInicio)
-            .setColorFilter(getColor(R.color.fondo_botones))
-
-        findViewById<View>(R.id.navEmpresaPublicar)
-            .setOnClickListener {
-                startActivity(
-                    Intent(this, EmpresaPublicar::class.java)
-                )
-            }
-
-        findViewById<View>(R.id.navEmpresaCandidaturas)
-            .setOnClickListener {
-                startActivity(
-                    Intent(this, EmpresaCandidaturas::class.java)
-                )
-            }
+        configurarBarraEmpresa(this, R.id.navEmpresaInicio)
     }
 
     override fun onResume() {

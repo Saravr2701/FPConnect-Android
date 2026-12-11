@@ -1,82 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<com.google.android.material.bottomnavigation.BottomNavigationView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/barraNavegacionEmpresa"
     android:layout_width="match_parent"
-    android:layout_height="70dp"
-    android:orientation="horizontal"
+    android:layout_height="wrap_content"
     android:background="@color/white"
-    android:gravity="center">
-
-    <LinearLayout
-        android:id="@+id/navEmpresaInicio"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <ImageView
-            android:id="@+id/imgEmpresaInicio"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/icono_inicio"
-            android:contentDescription="Inicio" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Inicio"
-            android:textColor="@color/black"
-            android:textSize="12sp" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/navEmpresaPublicar"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <ImageView
-            android:id="@+id/imgEmpresaPublicar"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/icono_publicar"
-            android:contentDescription="Publicar" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Publicar"
-            android:textColor="@color/black"
-            android:textSize="12sp" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/navEmpresaCandidaturas"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-
-        <ImageView
-            android:id="@+id/imgEmpresaCandidaturas"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/icono_candidaturas"
-            android:contentDescription="Candidaturas" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Candidaturas"
-            android:textColor="@color/black"
-            android:textSize="12sp" />
-
-    </LinearLayout>
-
-</LinearLayout>
+    app:menu="@menu/menu_empresa"
+    app:itemIconTint="@color/color_navbar"
+    app:itemTextColor="@color/color_navbar"
+    app:itemIconSize="26dp"
+    app:labelVisibilityMode="labeled" />

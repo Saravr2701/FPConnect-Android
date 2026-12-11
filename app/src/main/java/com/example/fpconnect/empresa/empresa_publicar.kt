@@ -108,21 +108,7 @@ class EmpresaPublicar : AppCompatActivity() {
         }
 
         // Barra inferior
-        findViewById<ImageView>(R.id.imgEmpresaPublicar)
-            .setColorFilter(getColor(R.color.fondo_botones))
-
-        findViewById<View>(R.id.navEmpresaInicio)
-            .setOnClickListener {
-                volverInicio()
-            }
-
-        findViewById<View>(R.id.navEmpresaCandidaturas)
-            .setOnClickListener {
-                startActivity(
-                    Intent(this, EmpresaCandidaturas::class.java)
-                )
-                finish()
-            }
+        configurarBarraEmpresa(this, R.id.navEmpresaPublicar)
     }
     // Guardar en PostgreSQL mediante la API
     private fun guardarOferta(

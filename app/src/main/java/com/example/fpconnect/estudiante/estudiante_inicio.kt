@@ -157,18 +157,7 @@ class estudiante_inicio : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.estudiante_inicio)
 
-        val btnSolicitudes = findViewById<ImageButton>(R.id.btnSolicitudes)
-        val btnPerfil = findViewById<ImageButton>(R.id.btnPerfil)
-
-        btnSolicitudes.setOnClickListener {
-            val intent = Intent(this, estudiante_solicitudes::class.java)
-            startActivity(intent)
-        }
-
-        btnPerfil.setOnClickListener {
-            val intent = Intent(this, estudiante_perfil::class.java)
-            startActivity(intent)
-        }
+        configurarBarraEstudiante(this, R.id.navEstudianteInicio)
 
         val recyclerOfertas = findViewById<RecyclerView>(R.id.recyclerOfertas)
 

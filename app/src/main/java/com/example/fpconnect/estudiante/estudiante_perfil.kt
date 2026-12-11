@@ -23,8 +23,7 @@ class estudiante_perfil : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.estudiante_perfil)
 
-        val btnInicio = findViewById<ImageButton>(R.id.btnInicio)
-        val btnSolicitudes = findViewById<ImageButton>(R.id.btnSolicitudes)
+        configurarBarraEstudiante(this, R.id.navEstudiantePerfil)
 
         val nombre = findViewById<TextView>(R.id.nombre)
         val estudios = findViewById<TextView>(R.id.estudios)
@@ -50,16 +49,6 @@ class estudiante_perfil : AppCompatActivity() {
         }
 
         cargarPerfil(idUsuario)
-
-        btnInicio.setOnClickListener {
-            val intent = Intent(this, estudiante_inicio::class.java)
-            startActivity(intent)
-        }
-
-        btnSolicitudes.setOnClickListener {
-            val intent = Intent(this, estudiante_solicitudes::class.java)
-            startActivity(intent)
-        }
     }
 
     private fun cargarPerfil(idUsuario: Long) {

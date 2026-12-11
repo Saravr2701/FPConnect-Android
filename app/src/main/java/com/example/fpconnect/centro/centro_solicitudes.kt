@@ -1,11 +1,9 @@
 package com.example.fpconnect.centro
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
-import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -39,17 +37,8 @@ class centro_solicitudes : AppCompatActivity() {
         contenedor = findViewById(
             R.id.contenedorSolicitudesCentro
         )
-        val btnAlumnos = findViewById<ImageButton>(
-            R.id.btnAlumnos
-        )
-        btnAlumnos.setOnClickListener {
-            val intent = Intent(
-                this,
-                centro_alumnos::class.java
-            )
-            startActivity(intent)
-            finish()
-        }
+
+        configurarBarraCentro(this, R.id.navCentroSolicitudes)
     }
     override fun onResume() {
         super.onResume()

@@ -133,18 +133,7 @@ class EmpresaCandidaturas : AppCompatActivity() {
         }
 
         // Barra inferior
-        findViewById<ImageView>(R.id.imgEmpresaCandidaturas)
-            ?.setColorFilter(getColor(R.color.fondo_botones))
-        findViewById<View>(R.id.navEmpresaInicio).setOnClickListener {
-            val intent = Intent(this, EmpresaInicio::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            startActivity(intent)
-            finish()
-        }
-        findViewById<View>(R.id.navEmpresaPublicar).setOnClickListener {
-            startActivity(Intent(this, EmpresaPublicar::class.java))
-            finish()
-        }
+        configurarBarraEmpresa(this, R.id.navEmpresaCandidaturas)
         cargarCandidaturas()
     }
 

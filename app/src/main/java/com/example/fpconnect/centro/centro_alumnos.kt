@@ -1,7 +1,6 @@
 package com.example.fpconnect.centro
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -9,7 +8,6 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -40,17 +38,7 @@ class centro_alumnos : AppCompatActivity() {
         contenedor = findViewById(R.id.contenedorAlumnosCentro)
         etBuscar = findViewById(R.id.etBuscarAlumnoCentro)
 
-        val btnSolicitudes =
-            findViewById<ImageButton>(R.id.btnSolicitudes)
-
-        btnSolicitudes.setOnClickListener {
-            val intent = Intent(
-                this,
-                centro_solicitudes::class.java
-            )
-            startActivity(intent)
-            finish()
-        }
+        configurarBarraCentro(this, R.id.navCentroAlumnos)
 
         // buscador dinamic
         etBuscar.addTextChangedListener(object : TextWatcher {
